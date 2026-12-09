@@ -6,8 +6,10 @@
   "scripts": {
     "start": "node server.mjs",
     "build:docx": "python3 scripts/build_spec_docx.py",
+    "build:pack3-docx": "python3 scripts/build_pack3_s15_docx.py",
     "test:unit": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
     "test:e2e": "python3 tests/e2e/browser_e2e.py",
+    "test:e2e:doc-manager": "python3 tests/e2e/doc_manager_e2e.py",
     "test": "npm run test:unit && npm run test:e2e"
   },
   "engines": {

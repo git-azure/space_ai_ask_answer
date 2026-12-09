@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>包3-场景十五 · AI 文档智能管理工具（活水工作台）</title>
+  <meta name="description" content="昆仑数智数字化咨询中心包3-场景十五交付物：全量项目文档自动归档、命名规范校验、AI 混合索引、自然语言搜索与相似文档防重复造轮子推荐工具。" />
+  <link rel="stylesheet" href="./demo.css" />
+  <link rel="stylesheet" href="./doc-manager.css" />
+</head>
+<body>
+  <header class="ws-topbar">
+    <div class="ws-brand">
+      <div class="ws-brand-mark" aria-hidden="true">档</div>
+      <div>
+        <h1 class="ws-title">AI 文档智能管理工具 · 包3-场景十五落地台</h1>
+        <p class="ws-subtitle">标准 0.25 · 机制 0.25 · 工具 0.50 | 自动归档、AI 索引、自然语言检索与相似推荐</p>
+      </div>
+    </div>
+    <div class="ws-meta-badges">
+      <a class="ws-badge ws-badge-link" href="./index.html">← 返回活水工作台</a>
+      <a class="ws-badge ws-badge-link" href="../docs/%E6%96%87%E6%A1%A3%E5%BD%92%E6%A1%A3%E4%B8%8E%E5%91%BD%E5%90%8D%E6%A0%87%E5%87%86.docx" id="link-dl-standard" download="文档归档与命名标准.docx">① 文档归档与命名标准 (.docx)</a>
+      <a class="ws-badge ws-badge-link" href="../docs/%E5%BD%92%E6%A1%A3-%E7%B4%A2%E5%BC%95-%E8%B0%83%E7%94%A8%E6%9C%BA%E5%88%B6.docx" id="link-dl-mechanism" download="归档-索引-调用机制.docx">② 归档-索引-调用机制 (.docx)</a>
+    </div>
+  </header>
+
+  <main id="doc-manager-main" class="ws-container">
+    <div class="dm-kpi-grid" aria-label="存量文档归档与索引指标概览">
+      <div class="ws-kpi-card">
+        <div class="ws-kpi-label">存量已归档并索引文档</div>
+        <div class="ws-kpi-val" id="kpi-total-docs">20</div>
+        <div class="ws-kpi-sub" id="kpi-index-coverage">存量 AI 索引覆盖率 100%（S4 红线零入库）</div>
+      </div>
+      <div class="ws-kpi-card">
+        <div class="ws-kpi-label">P0 深读语义切片总数</div>
+        <div class="ws-kpi-val" id="kpi-total-slices">-</div>
+        <div class="ws-kpi-sub">支持 BM25 + 同义词 + TF-IDF 余弦混合召回</div>
+      </div>
+      <div class="ws-kpi-card">
+        <div class="ws-kpi-label">统一命名标准合规率</div>
+        <div class="ws-kpi-val" id="kpi-compliance-rate">80%</div>
+        <div class="ws-kpi-sub" id="kpi-noncompliant-hint">识别 4 份历史非标命名可一键规范化</div>
+      </div>
+      <div class="ws-kpi-card">
+        <div class="ws-kpi-label">W1 交付仓 / W2 情报仓分布</div>
+        <div class="ws-kpi-val" id="kpi-warehouses">16 / 4</div>
+        <div class="ws-kpi-sub">覆盖 6 业务域 · 10 一级目录 · 8 类标准编码</div>
+      </div>
+    </div>
+
+    <nav class="ws-tablist" role="tablist" aria-label="AI文档智能管理功能域">
+      <button type="button" id="dm-tab-search" class="ws-tab" role="tab" aria-selected="true" aria-controls="dm-panel-search">
+        自然语言搜索与存量库
+      </button>
+      <button type="button" id="dm-tab-similar" class="ws-tab" role="tab" aria-selected="false" aria-controls="dm-panel-similar">
+        新任务查重与相似推荐
+      </button>
+      <button type="button" id="dm-tab-archive" class="ws-tab" role="tab" aria-selected="false" aria-controls="dm-panel-archive">
+        自动归档与存量治理
+      </button>
+      <button type="button" id="dm-tab-governance" class="ws-tab" role="tab" aria-selected="false" aria-controls="dm-panel-governance">
+        标准机制与龙虾提示词库
+      </button>
+    </nav>
+
+    <!-- Tab 1: 自然语言搜索与存量库 -->
+    <div id="dm-panel-search" class="ws-panel" role="tabpanel" aria-labelledby="dm-tab-search" data-tab-panel>
+      <section id="sec-dm-search" class="ws-card" data-ai-section="自然语言搜索与存量知识库" data-ai-keywords="自然语言搜索,BM25,双仓RAG,存量文档,切片命中">
+        <h2>自然语言语义搜索与存量文档浏览</h2>
+        <div class="dm-search-bar">
+          <input
+            type="search"
+            id="dm-search-input"
+            class="dm-search-input"
+            placeholder="输入自然语言问题，如：集团大模型算力怎么统筹治理？或 政务云等保三级合规评估有哪些隐患？"
+            aria-label="自然语言文档搜索"
+            data-ai-action="dm-search-input"
+            data-ai-desc="输入自然语言问题或关键词，跨 W1/W2 双仓混合检索匹配文档与切片"
+            data-ai-effect="实时返回按相关性排序的文档列表、命中片段与相似推荐"
+          />
+          <button
+            type="button"
+            id="dm-btn-search"
+            class="ws-btn ws-btn-primary"
+            data-ai-action="dm-btn-search"
+            data-ai-desc="执行混合 AI 搜索（词法 BM25 + 行业同义词 + 余弦向量）"
+            data-ai-effect="更新下方文档检索结果与推荐排序"
+          >
+            AI 智能搜索
+          </button>
+          <button type="button" id="dm-btn-reset-search" class="ws-btn">显示全部</button>
+        </div>
+
+        <div class="dm-chips-row">
+          <span class="dm-chip-label">典型搜索示例：</span>
+          <button type="button" class="dm-chip" data-nl-query="集团大模型算力统筹与推理降本治理方案怎么写？">大模型算力与降本治理</button>
+          <button type="button" class="dm-chip" data-nl-query="重点省份政务云等保三级合规评估有哪些关键隐患？">政务云等保合规要点</button>
+          <button type="button" class="dm-chip" data-nl-query="AI转型专项每周几单考核与龙虾提示词怎么复用？">AI专项考核与龙虾提示词</button>
+          <button type="button" class="dm-chip" data-nl-query="低兑现项目滞后工单如何通过飞书群督办？">低兑现与飞书群督办</button>
+        </div>
+
+        <div class="dm-filters-row">
+          <select id="dm-filter-warehouse" class="ws-select" aria-label="仓库筛选">
+            <option value="ALL">全部双仓 (W1+W2)</option>
+            <option value="W1-INTERNAL">W1-INTERNAL 内部交付仓</option>
+            <option value="W2-EXTERNAL">W2-EXTERNAL 外部情报仓</option>
+          </select>
+          <select id="dm-filter-line" class="ws-select" aria-label="业务域筛选">
+            <option value="ALL">全部业务线/域</option>
+            <option value="KT">KT · 集团科技业务线</option>
+            <option value="YJ">YJ · 公司研究业务线</option>
+            <option value="ZF">ZF · 政府支持业务线</option>
+            <option value="YQ">YQ · 央企咨询业务线</option>
+            <option value="CX">CX · 服务创新业务线</option>
+            <option value="GL">GL · 部门综合管理</option>
+            <option value="EXT">EXT · 外部行业情报</option>
+          </select>
+          <select id="dm-filter-category" class="ws-select" aria-label="文档类型筛选">
+            <option value="ALL">全部文档类型</option>
+            <option value="FA">FA · 方案</option>
+            <option value="BG">BG · 报告</option>
+            <option value="JY">JY · 纪要</option>
+            <option value="FP">FP · 复盘</option>
+            <option value="CD">CD · 沉淀</option>
+            <option value="ZT">ZT · 专题</option>
+            <option value="TS">TS · 提示词</option>
+          </select>
+          <select id="dm-filter-compliance" class="ws-select" aria-label="命名合规状态筛选">
+            <option value="ALL">全部命名状态</option>
+            <option value="COMPLIANT">已符合 8 段标准命名</option>
+            <option value="NON_COMPLIANT">待规范重命名存量</option>
+          </select>
+        </div>
+
+        <div id="dm-search-status" style="font-size:13px;color:var(--ws-text-secondary);margin-bottom:10px;"></div>
+        <div id="dm-results-list" class="dm-result-list"></div>
+      </section>
+    </div>
+
+    <!-- Tab 2: 新任务查重与相似文档推荐 -->
+    <div id="dm-panel-similar" class="ws-panel" role="tabpanel" aria-labelledby="dm-tab-similar" data-tab-panel hidden>
+      <section id="sec-dm-similar" class="ws-card" data-ai-section="新任务查重与相似文档防重推荐" data-ai-keywords="相似推荐,防重复造轮子,智能交付启动包,龙虾复用提示词">
+        <h2>新工单/新任务查重与相似文档推荐（减少重复造轮子）</h2>
+        <p>在承接新工单或编写新材料前，输入一句话需求或初稿摘要，系统自动从全库检索 Top-3 最相似高分历史文档并装配「龙虾对话复用提示词」：</p>
+
+        <div class="dm-chips-row">
+          <span class="dm-chip-label">一键填入新任务需求示例：</span>
+          <button type="button" class="dm-chip" data-draft-preset="需要为某省财政政务云平台编制一份等保2.0三级安全合规评估与整改报告">政务云等保评估新工单</button>
+          <button type="button" class="dm-chip" data-draft-preset="计划为集团下属单位设计多院区GPU推理算力池化及大模型降本增效治理方案">集团大模型算力统筹新任务</button>
+          <button type="button" class="dm-chip" data-draft-preset="拟定一家大型央企数字化成熟度对标诊断指标体系与知识复用改进路线图">央企数字化成熟度对标新工单</button>
+        </div>
+
+        <div class="ws-form-group" style="margin-bottom:12px;">
+          <label for="dm-draft-textarea">新任务需求描述 / 工单「贰·服务需求」摘要</label>
+          <textarea
+            id="dm-draft-textarea"
+            class="ws-textarea"
+            rows="3"
+            placeholder="请输入新任务目标、服务对象或核心交付要求..."
+            data-ai-action="dm-draft-textarea"
+            data-ai-desc="输入待承接工单或文档需求草稿以查重推荐相似文档"
+            data-ai-effect="为智能推荐引擎提供语义向量与关键词输入"
+          >需要编制一份省级政务云等保三级合规评估与安全域整改报告</textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button
+            type="button"
+            id="dm-btn-find-similar"
+            class="ws-btn ws-btn-primary"
+            data-ai-action="dm-btn-find-similar"
+            data-ai-desc="基于余弦相似度与业务域矩阵计算 Top-3 相似历史归档文档"
+            data-ai-effect="展示相似度百分比、共享关键词及龙虾窗口复用提示词"
+          >
+            匹配 Top-3 相似历史文档
+          </button>
+        </div>
+
+        <div id="dm-similar-results" class="dm-sim-grid"></div>
+
+        <div id="dm-reuse-prompt-wrap" style="margin-top:18px;" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;color:var(--ws-accent);">自动装配 · 龙虾对话窗 / 智能交付启动包复用提示词</strong>
+            <button type="button" id="dm-btn-copy-prompt" class="ws-btn">一键复制提示词</button>
+          </div>
+          <pre id="dm-reuse-prompt-output" class="dm-prompt-box"></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tab 3: 自动归档与存量治理 -->
+    <div id="dm-panel-archive" class="ws-panel" role="tabpanel" aria-labelledby="dm-tab-archive" data-tab-panel hidden>
+      <div class="dm-archive-grid">
+        <section id="sec-dm-ingest" class="ws-card" data-ai-section="增量文档自动归档与命名合规校验" data-ai-keywords="自动归档,命名校验,上传入库,标准路径推荐">
+          <h2>新增/历史文档导入、命名校验与自动归档入库</h2>
+          <label class="dm-dropzone" for="dm-file-input" style="display:block;">
+            <div style="font-weight:700;color:var(--ws-accent);margin-bottom:4px;">点击选择本地文件导入（支持 .md / .txt / .json / .csv）</div>
+            <div style="font-size:12px;color:var(--ws-text-secondary);">系统自动解析文件正文、识别 S4 隐私红线、推断业务域并推荐标准 8 段命名</div>
+            <input type="file" id="dm-file-input" accept=".md,.txt,.json,.csv" hidden />
+          </label>
+
+          <form id="dm-archive-form" class="ws-form">
+            <div class="ws-form-group ws-form-full">
+              <label for="dm-raw-filename">原文件名</label>
+              <input id="dm-raw-filename" class="ws-input" type="text" value="最终版-客户服务AI知识图谱方案(修改1).md" required />
+            </div>
+
+            <div class="ws-form-group">
+              <label for="dm-doc-title">核心主题</label>
+              <input id="dm-doc-title" class="ws-input" type="text" value="客户服务AI知识图谱方案" required />
+            </div>
+
+            <div class="ws-form-group">
+              <label for="dm-ref-id">关联工单 / 任务包号</label>
+              <input id="dm-ref-id" class="ws-input" type="text" value="WO-2026Q4-420" required />
+            </div>
+
+            <div class="ws-form-group">
+              <label for="dm-line">所属业务线编码</label>
+              <select id="dm-line" class="ws-select">
+                <option value="KT">KT · 集团科技业务线</option>
+                <option value="YJ">YJ · 公司研究业务线</option>
+                <option value="ZF">ZF · 政府支持业务线</option>
+                <option value="YQ">YQ · 央企咨询业务线</option>
+                <option value="CX" selected>CX · 服务创新业务线</option>
+                <option value="GL">GL · 部门综合管理</option>
+                <option value="EXT">EXT · 外部行业情报</option>
+              </select>
+            </div>
+
+            <div class="ws-form-group">
+              <label for="dm-category">文档类型编码</label>
+              <select id="dm-category" class="ws-select">
+                <option value="FA" selected>FA · 方案</option>
+                <option value="BG">BG · 报告</option>
+                <option value="ZB">ZB · 周报</option>
+                <option value="JY">JY · 纪要</option>
+                <option value="FP">FP · 复盘</option>
+                <option value="CD">CD · 沉淀</option>
+                <option value="ZT">ZT · 专题</option>
+                <option value="TS">TS · 提示词</option>
+              </select>
+            </div>
+
+            <div class="ws-form-group">
+              <label for="dm-owner">署名责任人</label>
+              <input id="dm-owner" class="ws-input" type="text" value="赵凯" required />
+            </div>
+
+            <div class="ws-form-group">
+              <label for="dm-security-tier">安全密级</label>
+              <select id="dm-security-tier" class="ws-select">
+                <option value="S2" selected>S2 · 部门共享（默认）</option>
+                <option value="S1">S1 · 公开参考</option>
+                <option value="S3">S3 · 项目受控</option>
+                <option value="S4">S4 · 严禁入库（测试拦截）</option>
+              </select>
+            </div>
+
+            <div class="ws-form-group ws-form-full">
+              <label for="dm-doc-content">文档正文内容</label>
+              <textarea id="dm-doc-content" class="ws-textarea" rows="4" required>一、客户服务知识图谱构建：结合活水工作台 105 项三级服务目录与常见工单故障，构建企业内部精准问答检索与相似工单推荐体系。二、安全边界：所有敏感账号与原始群聊数据均严格隔离。</textarea>
+            </div>
+
+            <div class="ws-form-group ws-form-full">
+              <div class="dm-diag-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:13px;">命名规范实时机检评分：</strong>
+                  <span id="dm-name-score" class="dm-badge dm-badge-warn">-</span>
+                </div>
+                <div id="dm-name-issues" style="font-size:12px;color:#b93829;margin-bottom:8px;"></div>
+                <div style="font-size:12px;color:var(--ws-text-secondary);margin-bottom:4px;"><strong>AI 推荐标准文件名：</strong><code id="dm-suggested-name"></code></div>
+                <div style="font-size:12px;color:var(--ws-text-secondary);margin-bottom:8px;"><strong>AI 推荐 5 层归档目录：</strong><code id="dm-suggested-path"></code></div>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ws-accent);cursor:pointer;">
+                  <input type="checkbox" id="dm-use-suggested-name" checked />
+                  按 AI 推荐标准命名与路径归档（遵循「AI 起草，人署名」）
+                </label>
+              </div>
+            </div>
+
+            <div class="ws-form-full">
+              <button
+                type="submit"
+                id="dm-btn-ingest"
+                class="ws-btn ws-btn-primary"
+                data-ai-action="dm-btn-ingest"
+                data-ai-desc="经过安全脱敏校验后完成归档入库并实时更新混合索引"
+                data-ai-effect="新增 1 份已切片归档文档并即时可被自然语言搜索与相似推荐命中"
+                data-ai-safety="mutating"
+              >
+                责任人确认并归档索引
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="sec-dm-legacy" class="ws-card" data-ai-section="存量非标命名文档治理工作台" data-ai-keywords="存量文档,批量重命名,命名合规率100%">
+          <h2>存量待规范命名治理（存量 100% 达标）</h2>
+          <p>扫描发现的历史非规范文件名如下，展示前→后映射对照，由主责人核阅后一键完成批量归档重命名：</p>
+          <div style="margin-bottom:12px;">
+            <button
+              type="button"
+              id="dm-btn-normalize-all"
+              class="ws-btn ws-btn-primary"
+              data-ai-action="dm-btn-normalize-all"
+              data-ai-desc="批量将全部历史非规范命名存量文档重命名为标准 8 段格式并迁移至 5 层标准路径"
+              data-ai-effect="将统一命名标准合规率提升至 100% 并重构检索索引"
+              data-ai-safety="mutating"
+            >
+              一键批量按标准重命名归档
+            </button>
+          </div>
+          <div id="dm-legacy-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Tab 4: 标准规则、机制分工与龙虾提示词库 -->
+    <div id="dm-panel-governance" class="ws-panel" role="tabpanel" aria-labelledby="dm-tab-governance" data-tab-panel hidden>
+      <div class="ws-stack">
+        <section id="sec-dm-division" class="ws-card" data-ai-section="包3-场景十五三线分工与归档标准速查" data-ai-keywords="包3-场景十五,标准0.25,机制0.25,工具0.50,昌平远程交付">
+          <h2>包3-场景十五「标准—机制—工具」三线分工与导出控制台</h2>
+          <p>
+            本工具严格落实<strong>1 名主责人统筹 + 标准（0.25）/ 机制（0.25）/ 工具（0.50）三条线并行</strong>与「<strong>全程昌平远程交付</strong>」规范；
+            绩效先归属承接主责人，多人参与部分按实际分工在工单中透明分配。
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <button type="button" id="dm-btn-export-csv" class="ws-btn">导出存量归档索引台账（CSV）</button>
+            <button type="button" id="dm-btn-export-json" class="ws-btn">导出混合索引结构包（JSON）</button>
+          </div>
+          <div class="ws-table-wrap">
+            <table class="ws-table">
+              <thead>
+                <tr>
+                  <th>实施分线</th>
+                  <th>权重</th>
+                  <th>对应交付物</th>
+                  <th>核心落地范围</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>标准线</strong></td><td>0.25</td><td><a href="../docs/%E6%96%87%E6%A1%A3%E5%BD%92%E6%A1%A3%E4%B8%8E%E5%91%BD%E5%90%8D%E6%A0%87%E5%87%86.docx" download="文档归档与命名标准.docx">《文档归档与命名标准》(.docx)</a></td><td>W1/W2 五层目录、8 段命名、16 项元数据、S1–S4 红线与合规评分</td></tr>
+                <tr><td><strong>机制线</strong></td><td>0.25</td><td><a href="../docs/%E5%BD%92%E6%A1%A3-%E7%B4%A2%E5%BC%95-%E8%B0%83%E7%94%A8%E6%9C%BA%E5%88%B6.docx" download="归档-索引-调用机制.docx">《归档—索引—调用机制》(.docx)</a></td><td>4 通道自动归档、≤5 分钟索引 SLA、4 大调用入口与复用率闭环</td></tr>
+                <tr><td><strong>工具线</strong></td><td>0.50</td><td>本线上工具 + 存量文档全量归档索引</td><td>合规校验机检、自然语言搜索、新任务查重推荐与龙虾提示词注入</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-dm-prompts" class="ws-card" data-ai-section="龙虾对话窗口标准化提示词资产库" data-ai-keywords="龙虾提示词,防重复造轮子,自动归档,群摘要沉淀">
+          <h2>龙虾对话窗口 · 标准化提示词资产库（一键复制复用）</h2>
+          <div id="dm-prompt-cards" class="dm-prompt-cards"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="ws-footer-motto" data-ai-ignore="true">
+      <span>AI 起草，人署名；系统建议，人拍板。 · 包3-场景十五 AI文档智能管理落地</span>
+      <span>双仓 W1/W2 · 6 业务域编码 · 8 类标准文档 · 存量 100% AI 索引</span>
+    </footer>
+  </main>
+
+  <!-- 滑出式文档详情与 Top-3 相似文档推荐抽屉 -->
+  <div id="dm-detail-drawer" class="dm-drawer-backdrop" hidden>
+    <div class="dm-drawer" role="dialog" aria-modal="true" aria-labelledby="dm-detail-title">
+      <div class="dm-drawer-head">
+        <div>
+          <h2 id="dm-detail-title" style="margin:0;font-family:var(--ws-serif);font-size:18px;color:var(--ws-accent);"></h2>
+          <div id="dm-detail-filename" style="font-size:12px;color:var(--ws-text-secondary);margin-top:4px;word-break:break-all;"></div>
+        </div>
+        <button type="button" id="dm-detail-close" class="ws-btn">关闭 ✕</button>
+      </div>
+      <div id="dm-detail-body" class="dm-drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="dm-toast" class="ws-toast" hidden></div>
+
+  <script type="module" src="./doc-manager.js"></script>
+  <script type="module">
+    import { mountSpaceAIAssistant } from '../src/sdk/index.mjs';
+
+    window.__docSpaceAIAssistant = await mountSpaceAIAssistant({
+      title: '文档管理 AI 助手',
+      welcomeMessage: '你好！我是「包3-场景十五 · AI 文档智能管理」助手。你可以提问归档路径、8 段命名规则、S4 安全红线，或询问自然语言搜索与新任务查重用法。',
+      contentRootSelector: '#doc-manager-main',
+      model: { mode: 'local_grounded' }
+    });
+  </script>
+</body>
+</html>

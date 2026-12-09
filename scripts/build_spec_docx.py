@@ -370,8 +370,45 @@ def render_diagrams(out_dir: Path) -> dict[str, dict]:
 
 
 class DocxBuilder:
-    def __init__(self, diagrams: dict[str, dict]):
+    def __init__(self, diagrams: dict[str, dict], doc_meta: dict | None = None):
         self.diagrams = diagrams
+        meta = doc_meta or {}
+        self.doc_meta = {
+            "eyebrow": meta.get("eyebrow", "KUNLUN DIGITAL · LIVE-LINKED INTELLIGENT WORKSPACE · V2.0.0"),
+            "cover_title": meta.get("cover_title", "数字化咨询中心 · 活水工作台\n空间 AI 助手通用功能设计文档"),
+            "cover_subtitle": meta.get(
+                "cover_subtitle",
+                "昆仑数智数字化咨询中心「活水工作台 · Live-Linked Intelligent Workspace」多形态工作空间（主 SPA + /spaces/* 静态子空间）通用方案：内容检索、操作指引、引用回跳与「AI 起草，人署名；系统建议，人拍板」安全架构规范",
+            ),
+            "cover_rows": meta.get(
+                "cover_rows",
+                [
+                    ["文档版本", "v2.0.0（2026-12-09 活水工作台重构版）"],
+                    ["业务域映射", "昆仑数智数字化咨询中心 · 智能原生项目空间（25 项目 / 179 任务包 / 2,371 工单 / 105 服务目录 / 双仓 RAG）"],
+                    ["规范条目覆盖", "全量 49 项 Spec ID（ARCH / FUNC / SCHEMA / API / STATE / PROMPT / FALLBACK / SEC / TELEMETRY / CONFIG / ACCEPT）"],
+                    ["适用平台与接入方式", "活水工作台主 SPA 多路由与 /spaces/* 独立静态子空间（ESM 零侵入嵌入 + data-ai-* / JSON Manifest 渐进增强）"],
+                    ["配套交付产物", "活水工作台可运行示例、16 项浏览器在线验收台与零依赖 Node.js ESM 测试套件"],
+                    ["双向追溯验证", "文档 Spec ID ↔ 源码 @spec 标注 ↔ 单元测试/E2E 用例 100% 自动化闭环"],
+                ],
+            ),
+            "cover_quote": meta.get(
+                "cover_quote",
+                "核心定位：本设计文档基于昆仑数智「活水工作台」真实业务域与人机协同治理原则（AI 起草，人署名；系统建议，人拍板）构建，"
+                "既可直接作为研发架构评审方案，也可作为大模型（LLM）代码生成的完整输入规范。文档第 10 章提供全量 49 项 Spec ID 双向追溯映射。",
+            ),
+            "core_title": meta.get("core_title", "数字化咨询中心 · 活水工作台空间 AI 助手通用功能设计文档"),
+            "core_subject": meta.get("core_subject", "活水工作台（Live-Linked Intelligent Workspace）空间 AI 助手架构规范与 LLM 代码生成输入标准"),
+            "core_creator": meta.get("core_creator", "昆仑数智数字化咨询中心 · Space AI Architecture Team"),
+            "header_text": meta.get("header_text", "数字化咨询中心 · 活水工作台空间 AI 助手通用功能设计文档 · v2.0.0"),
+            "diagram_map": meta.get(
+                "diagram_map",
+                {
+                    "flowchart": "arch",
+                    "sequenceDiagram": "sequence",
+                    "stateDiagram": "state",
+                },
+            ),
+        }
         self.body_elements: list[str] = []
         self.ordered_list_counter = 2  # numId 1 = bullet, 2+ = decimal lists
         self.doc_pr_id = 1
@@ -614,37 +651,27 @@ class DocxBuilder:
             f'<w:p><w:pPr><w:spacing w:before="1440" w:after="160"/></w:pPr>'
             f'<w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/>'
             f'<w:b/><w:color w:val="0F5249"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>'
-            f'{wt_xml("KUNLUN DIGITAL · LIVE-LINKED INTELLIGENT WORKSPACE · V2.0.0")}</w:r></w:p>'
+            f'{wt_xml(self.doc_meta["eyebrow"])}</w:r></w:p>'
         )
         self.body_elements.append(
             f'<w:p><w:pPr><w:spacing w:before="60" w:after="180"/></w:pPr>'
             f'<w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/>'
             f'<w:b/><w:color w:val="0F172A"/><w:sz w:val="52"/><w:szCs w:val="52"/></w:rPr>'
-            f'{wt_xml("数字化咨询中心 · 活水工作台\n空间 AI 助手通用功能设计文档")}</w:r></w:p>'
+            f'{wt_xml(self.doc_meta["cover_title"])}</w:r></w:p>'
         )
         self.body_elements.append(
             f'<w:p><w:pPr><w:spacing w:before="40" w:after="480"/></w:pPr>'
             f'<w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/>'
             f'<w:color w:val="475569"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>'
-            f'{wt_xml("昆仑数智数字化咨询中心「活水工作台 · Live-Linked Intelligent Workspace」多形态工作空间（主 SPA + /spaces/* 静态子空间）通用方案：内容检索、操作指引、引用回跳与「AI 起草，人署名；系统建议，人拍板」安全架构规范")}</w:r></w:p>'
+            f'{wt_xml(self.doc_meta["cover_subtitle"])}</w:r></w:p>'
         )
 
         self.add_table(
             ["文档属性", "规范信息"],
-            [
-                ["文档版本", "v2.0.0（2026-12-09 活水工作台重构版）"],
-                ["业务域映射", "昆仑数智数字化咨询中心 · 智能原生项目空间（25 项目 / 179 任务包 / 2,371 工单 / 105 服务目录 / 双仓 RAG）"],
-                ["规范条目覆盖", "全量 49 项 Spec ID（ARCH / FUNC / SCHEMA / API / STATE / PROMPT / FALLBACK / SEC / TELEMETRY / CONFIG / ACCEPT）"],
-                ["适用平台与接入方式", "活水工作台主 SPA 多路由与 /spaces/* 独立静态子空间（ESM 零侵入嵌入 + data-ai-* / JSON Manifest 渐进增强）"],
-                ["配套交付产物", "活水工作台可运行示例、16 项浏览器在线验收台与零依赖 Node.js ESM 测试套件"],
-                ["双向追溯验证", "文档 Spec ID ↔ 源码 @spec 标注 ↔ 单元测试/E2E 用例 100% 自动化闭环"],
-            ],
+            self.doc_meta["cover_rows"],
         )
 
-        self.add_blockquote([
-            "核心定位：本设计文档基于昆仑数智「活水工作台」真实业务域与人机协同治理原则（AI 起草，人署名；系统建议，人拍板）构建，"
-            "既可直接作为研发架构评审方案，也可作为大模型（LLM）代码生成的完整输入规范。文档第 10 章提供全量 49 项 Spec ID 双向追溯映射。"
-        ])
+        self.add_blockquote([self.doc_meta["cover_quote"]])
 
         # Page break to TOC
         self.body_elements.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
@@ -713,12 +740,14 @@ class DocxBuilder:
 
                 if lang.lower() == "mermaid":
                     joined = "\n".join(block_lines)
-                    if "flowchart" in joined:
-                        self.add_diagram("arch")
-                    elif "sequenceDiagram" in joined:
-                        self.add_diagram("sequence")
-                    elif "stateDiagram" in joined:
-                        self.add_diagram("state")
+                    dmap = self.doc_meta["diagram_map"]
+                    matched_key = None
+                    for token, dkey in dmap.items():
+                        if token in joined and dkey in self.diagrams:
+                            matched_key = dkey
+                            break
+                    if matched_key:
+                        self.add_diagram(matched_key)
                     else:
                         self.add_code_block(block_lines, lang="mermaid")
                 else:
@@ -836,17 +865,17 @@ class DocxBuilder:
   <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
 </Relationships>"""
 
-        core_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        core_xml = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
   xmlns:dc="http://purl.org/dc/elements/1.1/"
   xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <dc:title>数字化咨询中心 · 活水工作台空间 AI 助手通用功能设计文档</dc:title>
-  <dc:subject>活水工作台（Live-Linked Intelligent Workspace）空间 AI 助手架构规范与 LLM 代码生成输入标准</dc:subject>
-  <dc:creator>昆仑数智数字化咨询中心 · Space AI Architecture Team</dc:creator>
+  <dc:title>{xml_escape(self.doc_meta["core_title"])}</dc:title>
+  <dc:subject>{xml_escape(self.doc_meta["core_subject"])}</dc:subject>
+  <dc:creator>{xml_escape(self.doc_meta["core_creator"])}</dc:creator>
   <cp:revision>2</cp:revision>
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-12-08T18:30:00Z</dcterms:created>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-09T03:30:00Z</dcterms:modified>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-09T03:50:00Z</dcterms:modified>
 </cp:coreProperties>"""
 
         app_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -988,7 +1017,7 @@ class DocxBuilder:
       <w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="E5E0D5"/></w:pBdr>
     </w:pPr>
     <w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/><w:color w:val="64748B"/><w:sz w:val="17"/></w:rPr>
-      {wt_xml("数字化咨询中心 · 活水工作台空间 AI 助手通用功能设计文档 · v2.0.0")}
+      {wt_xml(self.doc_meta["header_text"])}
     </w:r>
   </w:p>
 </w:hdr>"""

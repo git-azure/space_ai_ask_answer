@@ -17,6 +17,11 @@
    - **本地服务与代理**：[server.mjs](file:///home/antigravity/git-azure/space_ai_ask_answer/server.mjs)。
    - **场景设计依据与验证指南**：[docs/verification-and-scenario-guide.md](file:///home/antigravity/git-azure/space_ai_ask_answer/docs/verification-and-scenario-guide.md)。
 
+3. **包3-场景十五专项交付：AI 文档智能管理场景落地（标准 0.25 / 机制 0.25 / 工具 0.50）**
+   - **交付物①《文档归档与命名标准》**：[docs/文档归档与命名标准.docx](file:///home/antigravity/git-azure/space_ai_ask_answer/docs/文档归档与命名标准.docx)（源码：[docs/doc-archive-naming-standard.md](file:///home/antigravity/git-azure/space_ai_ask_answer/docs/doc-archive-naming-standard.md)）
+   - **交付物②《归档—索引—调用机制》**：[docs/归档-索引-调用机制.docx](file:///home/antigravity/git-azure/space_ai_ask_answer/docs/归档-索引-调用机制.docx)（源码：[docs/doc-archive-index-invoke-mechanism.md](file:///home/antigravity/git-azure/space_ai_ask_answer/docs/doc-archive-index-invoke-mechanism.md)）
+   - **交付物③ AI 文档智能管理工具（在线地址：`https://git-azure.github.io/space_ai_ask_answer/demo/doc-manager.html`）**：[demo/doc-manager.html](file:///home/antigravity/git-azure/space_ai_ask_answer/demo/doc-manager.html) + [src/doc-manager/engine.mjs](file:///home/antigravity/git-azure/space_ai_ask_answer/src/doc-manager/engine.mjs)，预置 20 份覆盖双仓与 6 业务域的脱敏存量文档，支持自动归档命名校验、存量一键规范化、自然语言语义检索、新任务 Top-3 相似文档防重推荐与龙虾提示词注入。
+
 ---
 
 ## 关于目标工作空间（`https://82.156.78.36/`）的接入定位
@@ -32,12 +37,14 @@
 ### 1. 启动本地示例页面
 ```bash
 npm start
-# 在浏览器打开 http://127.0.0.1:4173 （在线验收台：http://127.0.0.1:4173/demo/verify.html）
+# 在浏览器打开 http://127.0.0.1:4173
+# AI 文档智能管理工具：http://127.0.0.1:4173/demo/doc-manager.html
+# 在线验收台：http://127.0.0.1:4173/demo/verify.html
 ```
 
-### 2. 重新生成 Word 设计文档（.docx）
+### 2. 重新生成全部 Word 设计文档（.docx）
 ```bash
-npm run build:docx
+npm run build:docx && npm run build:pack3-docx
 ```
 
 ### 3. 运行全部单元测试与规范双向追溯检查
@@ -47,5 +54,5 @@ npm run test:unit
 
 ### 4. 运行真实浏览器 E2E 测试（Playwright + Chromium）
 ```bash
-npm run test:e2e
+npm run test:e2e && npm run test:e2e:doc-manager
 ```
