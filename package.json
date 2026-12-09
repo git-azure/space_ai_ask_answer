@@ -1,0 +1,16 @@
+{
+  "name": "space-ai-assistant",
+  "version": "1.0.0",
+  "description": "Generic, platform-agnostic Space AI Assistant architecture, design specification, and zero-dependency runnable static workspace demo.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build:docx": "python3 scripts/build_spec_docx.py",
+    "test:unit": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+    "test:e2e": "python3 tests/e2e/browser_e2e.py",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
