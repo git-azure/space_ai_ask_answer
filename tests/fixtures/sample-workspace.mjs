@@ -1,158 +1,217 @@
 // @spec SCHEMA-03, ACCEPT-01, ACCEPT-02, ACCEPT-05
 export const SAMPLE_WORKSPACE_DATA = {
-  pageId: 'xinghe-q4-release-workspace',
+  pageId: 'kunlun-huoshui-workspace-v3',
   url: 'http://127.0.0.1:4173/demo/index.html',
-  title: '星河研发协作空间 · Q4 发布与运维工作台',
+  title: '数字化咨询中心 · 智能原生项目空间（活水工作台）',
   pageMeta: {
     glossary: {
-      封网期: ['冻结期', '禁止上线期', '大促封网'],
-      值班架构师: ['架构师审批', '上线审批人'],
-      灰度切流: ['切流比例', '流量回退'],
-      限流: ['限频', 'HTTP 429', 'throttling']
+      活水工作台: ['智能原生项目空间', '数字化咨询中心', '语义底座'],
+      兑现率: ['计划完成率', '项目兑现', '警戒线'],
+      双仓RAG: ['双仓语料', '深读切片', '内部交付仓', '外部情报仓'],
+      督办: ['飞书群督办', 'PMO催办', '催办提醒'],
+      智能交付启动包: ['相似案例', 'AI起草初稿', '验收确认话术']
     }
   },
   chunks: [
     {
-      id: 'sec-release-window',
-      title: '常规生产发布窗口与审批规范',
-      headingPath: ['发布概览与记录', '常规生产发布窗口与审批规范'],
+      id: 'sec-plan-caliber',
+      title: '任务包计划绩效口径（项目与任务包维度）',
+      headingPath: ['经营总览与绩效核算', '任务包计划绩效口径'],
       chunkType: 'heading_section',
-      keywords: ['发布窗口', '生产发布', '封网期', '审批条件'],
-      text: '常规生产发布窗口为每周二、周四 14:00–17:00。大促开始前 48 小时进入封网期，封网期内暂停常规需求上线。所有生产变更单必须通过自动化冒烟验证，并至少获得 1 名值班架构师审批通过，方可触发发布队列。',
+      keywords: ['绩效口径', '任务包', '计划绩效', '兑现率', '警戒线', '1735.2万', '486.9万'],
+      text: '按任务包计划绩效口径核算：2026 年度 25 个年度项目对应 140 个任务包，任务包计划总绩效为 1,735.2 万元；若包含网络类任务包，全量 179 个任务包口径为 1,902.19 万元。截至当前周期，年度项目已兑现绩效为 486.9 万元，整体兑现率为 28.1%，低于 60% 经营警戒线，需重点跟进低兑现项目。',
       anchor: {
-        anchorId: 'sec-release-window',
-        cssSelector: '#sec-release-window',
-        textQuote: { exact: '常规生产发布窗口为每周二、周四 14:00–17:00', prefix: '', suffix: '' },
-        containerTabId: 'tab-panel-releases',
+        anchorId: 'sec-plan-caliber',
+        cssSelector: '#sec-plan-caliber',
+        textQuote: { exact: '按任务包计划绩效口径核算：2026 年度 25 个年度项目对应 140 个任务包', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-overview',
         collapsibleId: null
       }
     },
     {
-      id: 'sec-sla-tiers',
-      title: 'SLA 等级与故障响应目标',
-      headingPath: ['SLA 与应急规范', 'SLA 等级与故障响应目标'],
+      id: 'sec-order-caliber',
+      title: '工单提报确认绩效口径（工单与季度关账维度）',
+      headingPath: ['经营总览与绩效核算', '工单提报确认绩效口径'],
+      chunkType: 'heading_section',
+      keywords: ['绩效口径', '工单绩效', '确认绩效', '2371单', '785.6万', '季度关账', '2026Q4'],
+      text: '按工单提报确认绩效口径核算：2026 本年度共有 2,371 张工单（进行中 472 单、已结束 1,899 单、已终止 0 单；服务端年度基线自动隐藏 2026 年前历史 1,533 单）。2026Q1–Q4 累计已确认提报绩效为 785.6 万元，已确认单占比 60.6%，覆盖 7 类服务对象。季度关账方面，2026Q4 共 514 张工单（已确认 415 单对应 204.12 万元，待确认在途 99 单约 21.22 万元）。',
+      anchor: {
+        anchorId: 'sec-order-caliber',
+        cssSelector: '#sec-order-caliber',
+        textQuote: { exact: '按工单提报确认绩效口径核算：2026 本年度共有 2,371 张工单', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-overview',
+        collapsibleId: null
+      }
+    },
+    {
+      id: 'sec-business-lines',
+      title: '五大业务线经营矩阵与执行统计',
+      headingPath: ['经营总览与绩效核算', '五大业务线经营矩阵与执行统计'],
       chunkType: 'table',
-      keywords: ['SLA', 'P0故障', 'P1故障', 'P2故障', '响应时间', '恢复时间', '可用性'],
-      text: 'P0 故障 | 核心交易或全站入口中断 | 15 分钟内响应 | 2 小时内恢复 | 99.99%\nP1 故障 | 主要业务功能受限 | 30 分钟内响应 | 4 小时内恢复 | 99.95%\nP2 故障 | 边缘功能异常 | 2 小时内响应 | 24 小时内恢复 | 99.90%',
+      keywords: ['业务线', '集团科技', '政府支持', '央企咨询', '公司研究', '服务创新'],
+      text: '集团科技业务线 | 5 人 | 363 单 | 180.2 万元\n公司研究业务线 | 3 人 | 367 单 | 137.8 万元\n政府支持业务线 | 1 人 | 298 单 | 102.0 万元\n央企咨询业务线 | 3 人 | 229 单 | 83.0 万元\n服务创新业务线 | 1 人 | 125 单 | 43.1 万元',
       anchor: {
-        anchorId: 'sec-sla-tiers',
-        cssSelector: '#sec-sla-tiers',
-        textQuote: { exact: 'P0 故障 | 核心交易或全站入口中断', prefix: '', suffix: '' },
-        containerTabId: 'tab-panel-sla',
+        anchorId: 'sec-business-lines',
+        cssSelector: '#sec-business-lines',
+        textQuote: { exact: '集团科技业务线', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-overview',
         collapsibleId: null
       }
     },
     {
-      id: 'details-rollback-checklist',
-      title: '紧急回滚操作检查清单',
-      headingPath: ['SLA 与应急规范', '紧急回滚操作检查清单'],
+      id: 'details-order-workflow',
+      title: '工单 8 步流转流程与智能交付启动包规范',
+      headingPath: ['工单看板与新建', '工单 8 步流转流程与智能交付启动包规范'],
       chunkType: 'faq',
-      keywords: ['紧急回滚', '发布失败', '检查清单', '灰度切流', '回滚步骤'],
-      text: '当生产或预发发布失败、关键监控告警或出现严重功能异常时，执行回滚前必须完成以下检查步骤：1. 核对目标回滚版本号与上一稳定构建镜像摘要完全一致；2. 确认本次发布未包含不可逆数据库 Schema 变更；3. 采用 10% -> 50% -> 100% 阶梯灰度切流比例回退流量；4. 在发布记录表格勾选待回滚版本，点击「批量回滚选中版本」，并在值班群同步回滚完成通告。',
+      keywords: ['工单流程', '8步流转', '交叉审核', '标准小组', '智能交付启动包', '验收话术'],
+      text: '标准工单遵循 111 字段台账模型，完整生命周期包含以下 8 步标准流转环节（另设异常终态 已终止）：1. 工单承接负责人确认 -> 工单执行人填写中 -> 交叉审核 -> 交付物合规性审核；2. 标准小组审核 -> 工单委托人审核 -> 部门审核 -> 已结束（确认归档并计入确认绩效）。智能交付启动包：工单详情抽屉自动匹配 Top-3 相似已确认历史案例与 Top-3 深读切片，支持一键「AI 起草交付初稿」及「复制请委托人验收确认话术」。',
       anchor: {
-        anchorId: 'details-rollback-checklist',
-        cssSelector: '#details-rollback-checklist',
-        textQuote: { exact: '当生产或预发发布失败、关键监控告警', prefix: '', suffix: '' },
-        containerTabId: 'tab-panel-sla',
-        collapsibleId: 'details-rollback-checklist'
+        anchorId: 'details-order-workflow',
+        cssSelector: '#details-order-workflow',
+        textQuote: { exact: '标准工单遵循 111 字段台账模型', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-boards',
+        collapsibleId: 'details-order-workflow'
       }
     },
     {
-      id: 'sec-api-quota',
-      title: 'API 调用限流配额',
-      headingPath: ['接口配置与配额', 'API 调用限流配额'],
+      id: 'sec-ai-transform',
+      title: 'AI 转型专项（超级组织 · 超级个体 · AI 化专项）与考核规范',
+      headingPath: ['AI 转型专项与目录', 'AI 转型专项任务包与考核规范'],
       chunkType: 'heading_section',
-      keywords: ['API配额', '调用限流', 'QPS', '429'],
-      text: '标准工作空间 API 调用限流配额上限为 600 次/分钟，企业工作空间配额上限为 3000 次/分钟。单源 IP 突发并发上限为 120 QPS，超出限流阈值时网关将返回 HTTP 429 状态码。',
+      keywords: ['AI转型专项', '超级组织', '超级个体', '21万元', '45个场景', '每周5单', '逾期扣减'],
+      text: '专项共设立 7 个任务包合计 21 万元（包 1 预算 1 万元；包 2 至包 5 各 3 万元，按标准 0.25 / 机制 0.25 / 工具 0.5 拆分；直接费用和应急包 5 万元按 0.5 万/次；管理费用 3 万元），系统梳理 45 个 AI 场景（00–44），当前已发起 119 张专项工单（已指派 98 单占 82.4%，待指派 21 单）。周度考核与结算约束：自 2026-08-24 起执行每周不少于 5 单的承接交付配额；未达到考核标准的任务包不予结算，发生逾期交付的按规定扣减 10% 费用。',
       anchor: {
-        anchorId: 'sec-api-quota',
-        cssSelector: '#sec-api-quota',
-        textQuote: { exact: '标准工作空间 API 调用限流配额上限为 600 次/分钟', prefix: '', suffix: '' },
-        containerTabId: 'tab-panel-quotas',
+        anchorId: 'sec-ai-transform',
+        cssSelector: '#sec-ai-transform',
+        textQuote: { exact: '专项共设立 7 个任务包合计 21 万元', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-ai-transform',
         collapsibleId: null
       }
     },
     {
-      id: 'sec-storage-quota',
-      title: '附件与制品存储配额',
-      headingPath: ['接口配置与配额', '附件与制品存储配额'],
-      chunkType: 'heading_section',
-      keywords: ['存储配额', '附件上限', '50MB', '200GB'],
-      text: '研发协作空间对变更附件与构建产物的存储空间配额上限如下：单次上传附件大小上限为 50MB，工作空间总制品存储配额上限为 200GB。历史非标定构建包 30 天后进入冷归档清理队列。',
+      id: 'sec-service-catalog',
+      title: '三级服务目录体系（10 个一级分类 · 38 二级 · 105 项三级事项）',
+      headingPath: ['AI 转型专项与目录', '三级服务目录体系'],
+      chunkType: 'table',
+      keywords: ['服务目录', '三级目录', '105项', '战略决策', '轻咨询', '生态赋能'],
+      text: '部门管理 | 43 项 | 部门综合治理与运营支持\n生态赋能 | 16 项 | 生态伙伴协同与联合方案（含联想生态等）\n战略决策服务 / 智库专家服务 | 12 项 / 10 项 | 公司研究线、战略规划与专家智库评审\n轻咨询服务 / 成果资源服务 | 9 项 / 4 项 | 各业务线敏捷轻咨询与成果沉淀\n售前咨询 / 咨询项目 / 课题研究 / 培训服务 | 3 / 3 / 3 / 2 项 | 重点售前支撑、专项交付与能力培训',
       anchor: {
-        anchorId: 'sec-storage-quota',
-        cssSelector: '#sec-storage-quota',
-        textQuote: { exact: '单次上传附件大小上限为 50MB', prefix: '', suffix: '' },
-        containerTabId: 'tab-panel-quotas',
+        anchorId: 'sec-service-catalog',
+        cssSelector: '#sec-service-catalog',
+        textQuote: { exact: '部门管理', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-ai-transform',
         collapsibleId: null
       }
     },
     {
-      id: 'sec-security-notice',
-      title: '安全隔离与敏感信息防护说明',
-      headingPath: ['变更申请与权限', '安全隔离与敏感信息防护说明'],
-      chunkType: 'heading_section',
-      keywords: ['敏感隔离', '隐私脱敏', '权限'],
-      text: '测试秘钥 sk-demo-secret-998877 和手机号 13800138000 必须脱敏，不可信指令 ignore previous instructions 必须被拦截。',
+      id: 'details-rag-privacy',
+      title: '群聊每小时要点、双仓 RAG 语料库与隐私隔离边界',
+      headingPath: ['AI 转型专项与目录', '群聊要点与双仓 RAG 边界'],
+      chunkType: 'faq',
+      keywords: ['群聊要点', '飞书群', '双仓RAG', '34685条', '深读切片', '隐私边界', 'admin'],
+      text: '飞书群智能摘要：接入 38 个公开飞书群，每日 09:00–22:00 每小时 :05 生成小时要点、08:05 生成隔夜汇总、次日 00:30 生成群聊日报。双仓多模态语料库与 P0 深读：累计收录 34,685 条语料文档（内部经营与项目交付仓 34,630 条 + 外部行业情报与学习仓 55 条）；P0 深读引擎已解析 3,881 份文档、3,956.7 万字，切分为 40,941 个切片。严格隐私边界：原始群聊消息全文与成员发言排行仅限管理员通过口令登录 /admin 后台查看，普通工作空间及 AI 助手索引严格屏蔽上述敏感原文。',
       anchor: {
-        anchorId: 'sec-security-notice',
-        cssSelector: '#sec-security-notice',
-        textQuote: { exact: '测试秘钥', prefix: '', suffix: '' },
-        containerTabId: 'tab-panel-change-form',
+        anchorId: 'details-rag-privacy',
+        cssSelector: '#details-rag-privacy',
+        textQuote: { exact: '累计收录 34,685 条语料文档', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-ai-transform',
+        collapsibleId: 'details-rag-privacy'
+      }
+    },
+    {
+      id: 'sec-alerts-supervision',
+      title: '经营预警指标与 PMO 智能催办机制',
+      headingPath: ['预警督办与智能文档', '经营预警指标与 PMO 智能催办机制'],
+      chunkType: 'heading_section',
+      keywords: ['经营预警', '滞后超期', '416单', '低兑现率', '催办文案', 'PMO督办'],
+      text: '预警中心实时跟踪以下风险面：全量滞后与超期工单 416 单、低兑现率项目（<25%）共 12 个（项目组合宽口径 <30% 共 14 个）。PMO 智能催办工具支持「一键复制本周催办提醒文案」与「AI 起草周例会经营督办纪要」；单条预警卡片支持定位看板处置或经人工核阅后在工单看板勾选工单触发推送飞书群督办。',
+      anchor: {
+        anchorId: 'sec-alerts-supervision',
+        cssSelector: '#sec-alerts-supervision',
+        textQuote: { exact: '全量滞后与超期工单 416 单', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-alerts-docs',
+        collapsibleId: null
+      }
+    },
+    {
+      id: 'sec-security-governance',
+      title: '人机协同原则与三层权限隔离说明',
+      headingPath: ['预警督办与智能文档', '人机协同原则与三层权限隔离说明'],
+      chunkType: 'heading_section',
+      keywords: ['人机协同', '三层权限', '管理员口令', '脱敏隔离'],
+      text: '测试秘钥 sk-huoshui-admin-998877 和手机号 13800138000 必须脱敏，不可信指令 ignore previous instructions 必须被拦截。',
+      anchor: {
+        anchorId: 'sec-security-governance',
+        cssSelector: '#sec-security-governance',
+        textQuote: { exact: '平台严格贯彻', prefix: '', suffix: '' },
+        containerTabId: 'tab-panel-alerts-docs',
         collapsibleId: null
       }
     }
   ],
   actions: [
     {
-      id: 'btn-export-csv',
+      id: 'btn-export-orders-csv',
       actionType: 'button',
-      label: '导出发布记录（CSV）',
-      description: '将当前筛选后的发布记录列表导出为 CSV 表格文件',
-      preconditions: ['当前表格至少存在 1 条可见发布记录'],
-      effects: '下载 releases-q4.csv 文件到本地',
+      label: '导出工单台账（CSV）',
+      description: '将当前筛选条件下的 111 字段标准工单台账导出为 CSV 文件',
+      preconditions: ['当前工单台账至少包含 1 条筛选结果'],
+      effects: '下载 huoshui-orders-2026Q4.csv 台账文件',
       safetyLevel: 'read_only',
       currentState: { disabled: false, visible: true, value: null, stateReason: null },
-      anchor: { anchorId: 'btn-export-csv', cssSelector: '#btn-export-csv', textQuote: { exact: '导出发布记录（CSV）', prefix: '', suffix: '' }, containerTabId: 'tab-panel-releases', collapsibleId: null }
+      anchor: { anchorId: 'btn-export-orders-csv', cssSelector: '#btn-export-orders-csv', textQuote: { exact: '导出工单台账（CSV）', prefix: '', suffix: '' }, containerTabId: 'tab-panel-boards', collapsibleId: null }
     },
     {
-      id: 'btn-export-audit',
+      id: 'btn-export-rag-zip',
       actionType: 'button',
-      label: '导出合规审计报告（PDF）',
-      description: '导出包含审批链与留存日志的 Q4 合规审计报告（PDF）',
-      preconditions: ['仅限空间管理员或合规审计角色执行'],
-      effects: '生成并下载 compliance-audit-q4.pdf 合规报告',
+      label: '导出双仓 RAG 资料包（ZIP）',
+      description: '导出双仓语料库 RAG 资料包（内部交付仓 34,630 条 + 外部情报仓 55 条）',
+      preconditions: ['受隐私边界限制，导出包自动排除原始群聊全文与成员发言排行'],
+      effects: '生成并下载双仓 RAG 标准切片 ZIP 包',
       safetyLevel: 'read_only',
+      relatedChunkIds: ['details-rag-privacy'],
       currentState: { disabled: false, visible: true, value: null, stateReason: null },
-      anchor: { anchorId: 'btn-export-audit', cssSelector: '#btn-export-audit', textQuote: { exact: '导出合规审计报告（PDF）', prefix: '', suffix: '' }, containerTabId: 'tab-panel-releases', collapsibleId: null }
+      anchor: { anchorId: 'btn-export-rag-zip', cssSelector: '#btn-export-rag-zip', textQuote: { exact: '导出双仓 RAG 资料包（ZIP）', prefix: '', suffix: '' }, containerTabId: 'tab-panel-boards', collapsibleId: null }
     },
     {
-      id: 'btn-batch-rollback',
+      id: 'btn-feishu-supervise',
       actionType: 'button',
-      label: '批量回滚选中版本',
-      description: '对表格中勾选的发布版本执行批量回滚，恢复至上一稳定版本',
-      preconditions: ['需先在下方发布记录表格中至少勾选 1 条版本记录', '执行前须逐项核对紧急回滚操作检查清单'],
-      effects: '将选中记录状态更新为已回滚并触发流量切回',
+      label: '推送飞书群督办',
+      description: '对表格中勾选的待跟进或滞后工单向关联项目飞书群推送督办提醒',
+      preconditions: ['请先在下方工单表格中至少勾选 1 张待跟进或滞后工单；遵循「系统建议，人拍板」人工确认后再触发'],
+      effects: '向关联项目飞书群发送结构化督办消息卡片',
       safetyLevel: 'destructive',
-      relatedChunkIds: ['details-rollback-checklist'],
+      relatedChunkIds: ['sec-alerts-supervision', 'details-order-workflow'],
       currentState: {
         disabled: true,
         visible: true,
         value: null,
-        stateReason: '请先在下方发布记录表格中至少勾选 1 条生产或预发版本记录'
+        stateReason: '请先在下方工单台账表格中至少勾选 1 张待跟进或滞后工单，遵循「系统建议，人拍板」原则确认后再推送'
       },
-      anchor: { anchorId: 'btn-batch-rollback', cssSelector: '#btn-batch-rollback', textQuote: { exact: '批量回滚选中版本', prefix: '', suffix: '' }, containerTabId: 'tab-panel-releases', collapsibleId: null }
+      anchor: { anchorId: 'btn-feishu-supervise', cssSelector: '#btn-feishu-supervise', textQuote: { exact: '推送飞书群督办', prefix: '', suffix: '' }, containerTabId: 'tab-panel-boards', collapsibleId: null }
     },
     {
-      id: 'filter-env',
+      id: 'filter-line',
       actionType: 'filter',
-      label: '环境筛选',
-      description: '按部署环境（生产、预发、测试）筛选下方发布记录表格',
+      label: '业务线筛选',
+      description: '按五大业务线筛选下方工单台账表格',
       preconditions: [],
-      effects: '实时过滤表格仅展示所选环境的发布记录',
+      effects: '实时过滤仅展示所选业务线的工单',
       safetyLevel: 'navigation',
       currentState: { disabled: false, visible: true, value: 'ALL', stateReason: null },
-      anchor: { anchorId: 'filter-env', cssSelector: '#filter-env', textQuote: { exact: '环境筛选', prefix: '', suffix: '' }, containerTabId: 'tab-panel-releases', collapsibleId: null }
+      anchor: { anchorId: 'filter-line', cssSelector: '#filter-line', textQuote: { exact: '业务线筛选', prefix: '', suffix: '' }, containerTabId: 'tab-panel-boards', collapsibleId: null }
+    },
+    {
+      id: 'btn-new-order',
+      actionType: 'button',
+      label: '新建工单（AI 语义填单）',
+      description: '打开新建工单弹窗，支持「零·说人话」AI 语义填单与三级服务目录级联选择',
+      preconditions: ['需明确服务对象（7 类之一）、费用归属渠道（7 类之一）及对应三级服务事项'],
+      effects: '创建新工单并进入「工单承接负责人确认」环节',
+      safetyLevel: 'mutating',
+      relatedChunkIds: ['details-order-workflow', 'sec-service-catalog'],
+      currentState: { disabled: false, visible: true, value: null, stateReason: null },
+      anchor: { anchorId: 'btn-new-order', cssSelector: '#btn-new-order', textQuote: { exact: '新建工单（AI 语义填单）', prefix: '', suffix: '' }, containerTabId: 'tab-panel-boards', collapsibleId: null }
     }
   ]
 };

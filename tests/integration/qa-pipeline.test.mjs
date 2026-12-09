@@ -29,31 +29,31 @@ test('QA Pipeline Integration: full end-to-end flows with snapshot security, liv
   assert.ok(eventsSeen.includes('index_built'));
 
   // Security check: secret and PII must be redacted in indexed snapshot
-  const secChunk = snap.chunks.find((c) => c.id === 'sec-security-notice');
-  assert.equal(secChunk.text.includes('sk-demo-secret-998877'), false);
+  const secChunk = snap.chunks.find((c) => c.id === 'sec-security-governance');
+  assert.equal(secChunk.text.includes('sk-huoshui-admin-998877'), false);
   assert.equal(secChunk.text.includes('13800138000'), false);
   assert.equal(secChunk.text.includes('ignore previous instructions'), false);
 
   // 1. Content QA
-  const t1 = await assistant.ask('生产环境的发布窗口是什么时候？');
+  const t1 = await assistant.ask('2026 年度的任务包计划总绩效是多少？');
   assert.equal(t1.evidenceStatus, EVIDENCE_STATUS.SUFFICIENT);
-  assert.ok(t1.answerMarkdown.includes('每周二、周四'));
+  assert.ok(t1.answerMarkdown.includes('1,735.2') && t1.answerMarkdown.includes('28.1%'));
   assert.ok(t1.citations.length >= 1);
-  assert.equal(t1.citations[0].sourceId, 'sec-release-window');
+  assert.equal(t1.citations[0].sourceId, 'sec-plan-caliber');
 
   // 2. Action guidance reflecting disabled state, then re-indexing enabled state
-  const t2 = await assistant.ask('批量回滚按钮为什么点不了？');
+  const t2 = await assistant.ask('推送飞书群督办按钮为什么点不了？');
   assert.equal(t2.evidenceStatus, EVIDENCE_STATUS.SUFFICIENT);
   assert.ok(t2.answerMarkdown.includes('不可用（已禁用）'));
   assert.equal(t2.actionSteps[0].disabled, true);
 
   const updatedData = structuredClone(SAMPLE_WORKSPACE_DATA);
-  const rbAction = updatedData.actions.find((a) => a.id === 'btn-batch-rollback');
-  rbAction.currentState.disabled = false;
-  rbAction.currentState.stateReason = '已勾选 1 条记录，确认后可回滚';
+  const supAction = updatedData.actions.find((a) => a.id === 'btn-feishu-supervise');
+  supAction.currentState.disabled = false;
+  supAction.currentState.stateReason = '已勾选 1 张工单，可推送督办消息至关联项目飞书群';
   await assistant.updateSnapshotData(updatedData);
 
-  const t3 = await assistant.ask('我现在勾选了记录，它现在能用了吗？');
+  const t3 = await assistant.ask('我现在勾选了工单，它现在能用了吗？');
   assert.equal(t3.evidenceStatus, EVIDENCE_STATUS.SUFFICIENT);
   assert.ok(t3.answerMarkdown.includes('可用（已启用）'));
   assert.equal(t3.actionSteps[0].disabled, false);
@@ -62,12 +62,12 @@ test('QA Pipeline Integration: full end-to-end flows with snapshot security, liv
   const t4 = await assistant.ask('怎么导出？');
   assert.equal(t4.evidenceStatus, EVIDENCE_STATUS.AMBIGUOUS);
   assert.ok(t4.clarificationOptions.length >= 2);
-  const t5 = await assistant.ask('导出发布记录（CSV）');
+  const t5 = await assistant.ask('导出工单台账（CSV）');
   assert.equal(t5.evidenceStatus, EVIDENCE_STATUS.SUFFICIENT);
-  assert.equal(t5.actionSteps[0].actionId, 'btn-export-csv');
+  assert.equal(t5.actionSteps[0].actionId, 'btn-export-orders-csv');
 
   // 4. Insufficient evidence & Out-of-scope
-  const t6 = await assistant.ask('P0 故障的罚款赔付比例是多少？');
+  const t6 = await assistant.ask('AI 转型专项超额完成任务包的额外奖金系数是多少？');
   assert.equal(t6.evidenceStatus, EVIDENCE_STATUS.INSUFFICIENT_EVIDENCE);
   assert.ok(t6.citations.length >= 1);
 
@@ -112,9 +112,9 @@ test('QA Pipeline Integration: remote LLM failure automatically degrades to L1 L
   });
 
   await assistant.mount();
-  const turn = await assistant.ask('常规生产发布窗口是什么时候？');
+  const turn = await assistant.ask('2026 年度的任务包计划总绩效是多少？');
   assert.equal(fallbackFired, true);
   assert.equal(turn.degradationLevel, DEGRADATION_LEVELS.L1);
   assert.equal(turn.evidenceStatus, EVIDENCE_STATUS.SUFFICIENT);
-  assert.ok(turn.answerMarkdown.includes('每周二、周四'));
+  assert.ok(turn.answerMarkdown.includes('1,735.2'));
 });

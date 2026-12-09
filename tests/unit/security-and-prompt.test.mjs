@@ -15,9 +15,9 @@ import { resolveConfig } from '../../src/sdk/config.mjs';
 import { SAMPLE_WORKSPACE_DATA } from '../fixtures/sample-workspace.mjs';
 
 test('SecurityGuard: redacts secrets and PII accurately', () => {
-  const input = '密钥 sk-demo-secret-998877，Bearer abcdefgh12345，手机 13800138000，邮箱 dev@example.com。';
+  const input = '密钥 sk-huoshui-admin-998877，Bearer abcdefgh12345，手机 13800138000，邮箱 dev@example.com。';
   const res = redactSensitiveText(input, { redactSecrets: true, redactPII: true });
-  assert.equal(res.text.includes('sk-demo-secret-998877'), false);
+  assert.equal(res.text.includes('sk-huoshui-admin-998877'), false);
   assert.equal(res.text.includes('abcdefgh12345'), false);
   assert.equal(res.text.includes('13800138000'), false);
   assert.equal(res.text.includes('dev@example.com'), false);
@@ -65,7 +65,7 @@ test('PromptBuilder: enforces token budget trimming and untrusted boundary tags'
   }));
   const mockSession = { getHistory: () => fakeHistory };
   const assembled = assemblePromptContext({
-    query: '发布窗口是什么时候？',
+    query: '任务包计划总绩效是多少？',
     intent: 'CONTENT_QA',
     snapshot: SAMPLE_WORKSPACE_DATA,
     retrieval: { chunks: SAMPLE_WORKSPACE_DATA.chunks.slice(0, 2), actions: SAMPLE_WORKSPACE_DATA.actions.slice(0, 1) },

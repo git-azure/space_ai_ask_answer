@@ -9,9 +9,9 @@
   --sai-text: #0f172a;
   --sai-text-secondary: #475569;
   --sai-text-muted: #64748b;
-  --sai-primary: #1d4ed8;
-  --sai-primary-hover: #1e40af;
-  --sai-primary-soft: #eff6ff;
+  --sai-primary: #0f5249;
+  --sai-primary-hover: #0b3f38;
+  --sai-primary-soft: #ecf6f4;
   --sai-success: #15803d;
   --sai-success-soft: #f0fdf4;
   --sai-warn: #b45309;
@@ -45,21 +45,21 @@
   gap: 10px;
   padding: 11px 18px;
   border-radius: 999px;
-  border: 1px solid #1e40af;
+  border: 1px solid #0b3f38;
   background: var(--sai-primary);
   color: #ffffff;
   font-family: var(--sai-font);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 10px 24px -6px rgba(29, 78, 216, 0.45);
+  box-shadow: 0 10px 24px -6px rgba(15, 82, 73, 0.42);
   transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .sai-launcher:hover {
   background: var(--sai-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px -6px rgba(29, 78, 216, 0.52);
+  box-shadow: 0 14px 28px -6px rgba(15, 82, 73, 0.5);
 }
 
 .sai-launcher-badge {
@@ -158,7 +158,7 @@
 .sai-icon-btn.is-active {
   background: var(--sai-primary-soft);
   color: var(--sai-primary);
-  border-color: #bfdbfe;
+  border-color: #99d5cc;
 }
 
 .sai-subpanel {
@@ -385,7 +385,7 @@
   min-width: 20px;
   height: 18px;
   border-radius: 5px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #99d5cc;
   background: var(--sai-primary-soft);
   color: var(--sai-primary);
   font-family: var(--sai-font);
@@ -457,7 +457,7 @@
   align-self: flex-start;
   padding: 4px 10px;
   border-radius: 6px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #99d5cc;
   background: var(--sai-primary-soft);
   color: var(--sai-primary);
   font-family: var(--sai-font);
@@ -512,7 +512,7 @@
 .sai-clarify-chip {
   padding: 6px 11px;
   border-radius: 8px;
-  border: 1px solid #93c5fd;
+  border: 1px solid #5ea89e;
   background: #ffffff;
   color: var(--sai-primary);
   font-family: var(--sai-font);
@@ -569,7 +569,7 @@
 .sai-input:focus {
   outline: none;
   border-color: var(--sai-primary);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 82, 73, 0.14);
 }
 
 .sai-send-btn {

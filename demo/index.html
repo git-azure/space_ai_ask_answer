@@ -3,112 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星河研发协作空间 · Q4 发布与运维工作台</title>
-  <meta name="description" content="企业级研发协作静态工作空间：Q4 发布记录管理、SLA 与应急检查清单、接口配额规范与变更申请工作台。" />
+  <title>数字化咨询中心 · 智能原生项目空间（活水工作台）</title>
+  <meta name="description" content="昆仑数智数字化咨询中心智能原生项目空间（活水工作台）：经营数据总览与双绩效口径、工单看板 8 步流转、AI 转型专项、三级服务目录、双仓 RAG 与预警督办工作台。" />
   <link rel="stylesheet" href="./demo.css" />
 </head>
 <body>
   <header class="ws-topbar">
     <div class="ws-brand">
-      <div class="ws-brand-mark" aria-hidden="true">星</div>
+      <div class="ws-brand-mark" aria-hidden="true">咨</div>
       <div>
-        <h1 class="ws-title">星河研发协作空间 · Q4 发布与运维工作台</h1>
-        <p class="ws-subtitle">静态发布协作工作空间示例（通用平台无关架构 · 集成空间 AI 助手）</p>
+        <h1 class="ws-title">数字化咨询中心 · 智能原生项目空间</h1>
+        <p class="ws-subtitle">活水工作台（Live-Linked Workspace）· AI 起草，人署名；系统建议，人拍板。</p>
       </div>
     </div>
     <div class="ws-meta-badges">
-      <span class="ws-badge">空间状态：运行中</span>
-      <span class="ws-badge">2026 Q4 版本周期</span>
+      <span class="ws-badge"><span class="ws-live-dot" aria-hidden="true"></span> 实时链通</span>
+      <span class="ws-badge">2026 本年度 · 活水底座 V3.3</span>
       <a class="ws-badge ws-badge-link" id="link-verify-console" href="./verify.html">在线验收测试台 →</a>
       <a class="ws-badge ws-badge-link" id="link-download-docx" href="../docs/%E7%A9%BA%E9%97%B4AI%E5%8A%A9%E6%89%8B%E9%80%9A%E7%94%A8%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3.docx" download="空间AI助手通用功能设计文档.docx">下载设计文档 (.docx)</a>
     </div>
   </header>
 
   <main id="workspace-content" class="ws-container">
-    <nav class="ws-tablist" role="tablist" aria-label="工作空间模块切换">
-      <button type="button" id="tab-btn-releases" class="ws-tab" role="tab" aria-selected="true" aria-controls="tab-panel-releases">
-        发布概览与记录
+    <div class="ws-kpi-strip" aria-label="核心经营指标概览">
+      <div class="ws-kpi-card">
+        <div class="ws-kpi-label">2026 任务包计划总绩效（25 项目 / 140 包）</div>
+        <div class="ws-kpi-val">1,735.2 <span style="font-size:15px;">万元</span></div>
+        <div class="ws-kpi-sub">含网络类共 179 个任务包全量口径 1,902.19 万</div>
+      </div>
+      <div class="ws-kpi-card">
+        <div class="ws-kpi-label">2026 已兑现 / 工单确认提报绩效</div>
+        <div class="ws-kpi-val">486.9 <span style="font-size:15px;">万元</span></div>
+        <div class="ws-kpi-sub">工单表 2026Q1–Q4 确认提报 785.6 万元（占比 60.6%）</div>
+      </div>
+      <div class="ws-kpi-card">
+        <div class="ws-kpi-label">整体项目兑现率</div>
+        <div class="ws-kpi-val is-alert">28.1%</div>
+        <div class="ws-kpi-sub">低于 60% 警戒线 · 滞后超期工单 416 单</div>
+      </div>
+    </div>
+
+    <nav class="ws-tablist" role="tablist" aria-label="活水工作台核心域切换">
+      <button type="button" id="tab-btn-overview" class="ws-tab" role="tab" aria-selected="true" aria-controls="tab-panel-overview">
+        经营总览与绩效核算
       </button>
-      <button type="button" id="tab-btn-sla" class="ws-tab" role="tab" aria-selected="false" aria-controls="tab-panel-sla">
-        SLA 与应急规范
+      <button type="button" id="tab-btn-boards" class="ws-tab" role="tab" aria-selected="false" aria-controls="tab-panel-boards">
+        工单看板与新建
       </button>
-      <button type="button" id="tab-btn-quotas" class="ws-tab" role="tab" aria-selected="false" aria-controls="tab-panel-quotas">
-        接口配置与配额
+      <button type="button" id="tab-btn-ai" class="ws-tab" role="tab" aria-selected="false" aria-controls="tab-panel-ai-transform">
+        AI 转型专项与目录
       </button>
-      <button type="button" id="tab-btn-change" class="ws-tab" role="tab" aria-selected="false" aria-controls="tab-panel-change-form">
-        变更申请与权限
+      <button type="button" id="tab-btn-alerts" class="ws-tab" role="tab" aria-selected="false" aria-controls="tab-panel-alerts-docs">
+        预警督办与智能文档
       </button>
     </nav>
 
-    <!-- Tab 1: 发布概览与记录 -->
-    <div id="tab-panel-releases" class="ws-panel" role="tabpanel" aria-labelledby="tab-btn-releases" data-tab-panel>
+    <!-- Tab 1: 经营总览与绩效核算（包含自然双绩效口径歧义锚点与业务线矩阵） -->
+    <div id="tab-panel-overview" class="ws-panel" role="tabpanel" aria-labelledby="tab-btn-overview" data-tab-panel>
       <div class="ws-stack">
-        <section id="sec-release-window" class="ws-card" data-ai-section="常规生产发布窗口与审批规范" data-ai-keywords="发布窗口,生产发布,封网期,审批条件">
-          <h2>常规生产发布窗口与审批规范</h2>
+        <section id="sec-plan-caliber" class="ws-card" data-ai-section="任务包计划绩效口径" data-ai-keywords="绩效口径,任务包,计划绩效,兑现率,警戒线,1735.2万,486.9万">
+          <h2>任务包计划绩效口径（项目与任务包维度）</h2>
           <p>
-            本工作空间所有生产环境上线均需遵循统一发布节奏：常规生产发布窗口为<strong>每周二、周四 14:00–17:00</strong>。
-            如遇重大促销或重要保障期间，大促开始前 <strong>48 小时</strong>进入封网期，封网期内暂停常规需求上线。
+            按任务包计划绩效口径核算：2026 年度 <strong>25 个年度项目</strong>对应 <strong>140 个任务包</strong>，任务包计划总绩效为 <strong>1,735.2 万元</strong>；
+            若包含网络类任务包，全量 <strong>179 个任务包</strong>口径为 <strong>1,902.19 万元</strong>。
           </p>
           <p>
-            生产环境发布审批条件：所有生产变更单必须通过自动化冒烟验证，并至少获得 <strong>1 名值班架构师</strong>审批通过，方可触发发布队列。
+            截至当前周期，年度项目已兑现绩效为 <strong>486.9 万元</strong>，整体兑现率为 <strong>28.1%</strong>，低于 <strong>60%</strong> 经营警戒线，需重点跟进低兑现项目。
           </p>
-          <div class="ws-rule-grid">
-            <div class="ws-rule-item">
-              <div class="ws-rule-label">常规生产发布窗口</div>
-              <div class="ws-rule-val">每周二、周四 14:00–17:00</div>
-            </div>
-            <div class="ws-rule-item">
-              <div class="ws-rule-label">大促封网期规定</div>
-              <div class="ws-rule-val">大促开始前 48 小时冻结常规发布</div>
-            </div>
-            <div class="ws-rule-item">
-              <div class="ws-rule-label">生产发布审批要求</div>
-              <div class="ws-rule-val">至少 1 名值班架构师审批通过</div>
-            </div>
-          </div>
         </section>
 
-        <section id="sec-release-records" class="ws-card" data-ai-section="Q4 发布记录管理与批量操作" data-ai-keywords="发布记录,筛选,导出,批量回滚,新建发布">
-          <h2>Q4 发布记录明细与操作台</h2>
+        <section id="sec-order-caliber" class="ws-card" data-ai-section="工单提报确认绩效口径" data-ai-keywords="绩效口径,工单绩效,确认绩效,2371单,785.6万,季度关账,2026Q4">
+          <h2>工单提报确认绩效口径（工单与季度关账维度）</h2>
+          <p>
+            按工单提报确认绩效口径核算：2026 本年度共有 <strong>2,371 张工单</strong>（其中进行中 <strong>472 单</strong>、已结束 <strong>1,899 单</strong>、已终止 0 单；服务端年度基线自动隐藏 2026 年前历史 1,533 单）。
+            2026Q1–Q4 累计已确认提报绩效为 <strong>785.6 万元</strong>，已确认单占比 <strong>60.6%</strong>，覆盖 <strong>7 类</strong>服务对象。
+          </p>
+          <p>
+            季度关账方面，<strong>2026Q4</strong> 共 514 张工单（已确认 <strong>415 单</strong>对应 <strong>204.12 万元</strong>，待确认在途 <strong>99 单</strong>约 <strong>21.22 万元</strong>，确认率 80.7%）。
+          </p>
+        </section>
+
+        <section id="sec-business-lines" class="ws-card" data-ai-section="五大业务线经营矩阵" data-ai-keywords="业务线,集团科技,政府支持,央企咨询,公司研究,服务创新">
+          <h2>五大业务线经营矩阵与执行统计</h2>
+          <p>数字化咨询中心 20 名活跃执行人覆盖五大核心业务线（共执行 2,109 单，人均 105.5 单），各业务线业绩如下：</p>
+          <div class="ws-table-wrap">
+            <table class="ws-table" id="table-business-lines">
+              <thead>
+                <tr>
+                  <th>业务线名称</th>
+                  <th>活跃成员数</th>
+                  <th>工单数量</th>
+                  <th>确认绩效合计</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>集团科技业务线</strong></td><td>5 人</td><td>363 单</td><td>180.2 万元</td></tr>
+                <tr><td><strong>公司研究业务线</strong></td><td>3 人</td><td>367 单</td><td>137.8 万元</td></tr>
+                <tr><td><strong>政府支持业务线</strong></td><td>1 人</td><td>298 单</td><td>102.0 万元</td></tr>
+                <tr><td><strong>央企咨询业务线</strong></td><td>3 人</td><td>229 单</td><td>83.0 万元</td></tr>
+                <tr><td><strong>服务创新业务线</strong></td><td>1 人</td><td>125 单</td><td>43.1 万元</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Tab 2: 工单看板与新建（默认隐藏，含双导出歧义、动态禁用督办按钮与默认折叠 8 步流程） -->
+    <div id="tab-panel-boards" class="ws-panel" role="tabpanel" aria-labelledby="tab-btn-boards" data-tab-panel hidden>
+      <div class="ws-stack">
+        <section id="sec-work-orders" class="ws-card" data-ai-section="工单台账管理与督办操作台" data-ai-keywords="工单看板,筛选,导出,飞书督办,新建工单">
+          <h2>2026 工单台账与协同操作台</h2>
           <div class="ws-toolbar">
             <div class="ws-filter-group">
               <select
-                id="filter-env"
+                id="filter-line"
                 class="ws-select"
-                aria-label="环境筛选"
-                data-ai-action="filter-env"
-                data-ai-desc="按部署环境（生产、预发、测试）筛选下方发布记录表格"
-                data-ai-effect="实时过滤表格仅展示所选环境的发布记录"
+                aria-label="业务线筛选"
+                data-ai-action="filter-line"
+                data-ai-desc="按五大业务线筛选下方工单台账表格"
+                data-ai-effect="实时过滤仅展示所选业务线的工单"
               >
-                <option value="ALL">全部环境</option>
-                <option value="生产">生产</option>
-                <option value="预发">预发</option>
-                <option value="测试">测试</option>
+                <option value="ALL">全部业务线</option>
+                <option value="集团科技业务线">集团科技业务线</option>
+                <option value="公司研究业务线">公司研究业务线</option>
+                <option value="政府支持业务线">政府支持业务线</option>
+                <option value="央企咨询业务线">央企咨询业务线</option>
+                <option value="服务创新业务线">服务创新业务线</option>
               </select>
 
               <select
                 id="filter-status"
                 class="ws-select"
-                aria-label="发布状态筛选"
+                aria-label="流程状态筛选"
                 data-ai-action="filter-status"
-                data-ai-desc="按发布状态（已发布、进行中、已回滚）筛选发布记录"
-                data-ai-effect="实时更新表格中的状态视图"
+                data-ai-desc="按工单 8 步流程态筛选工单记录"
+                data-ai-effect="实时过滤匹配流程环节的工单"
               >
-                <option value="ALL">全部状态</option>
-                <option value="已发布">已发布</option>
-                <option value="进行中">进行中</option>
-                <option value="已回滚">已回滚</option>
+                <option value="ALL">全部流程态</option>
+                <option value="工单执行人填写中">工单执行人填写中</option>
+                <option value="交叉审核">交叉审核</option>
+                <option value="标准小组审核">标准小组审核</option>
+                <option value="工单委托人审核">工单委托人审核</option>
+                <option value="已结束">已结束</option>
               </select>
 
               <input
                 id="filter-search"
                 type="search"
                 class="ws-input"
-                placeholder="搜索版本号 / 服务名 / 负责人..."
-                aria-label="搜索发布记录"
+                placeholder="搜索工单号 / 标题 / 执行人..."
+                aria-label="搜索工单"
                 data-ai-action="filter-search"
-                data-ai-desc="按关键词模糊检索版本号、服务名或发布负责人"
-                data-ai-effect="实时过滤匹配的发布记录行"
+                data-ai-desc="按关键词检索工单编号、标题或执行人"
+                data-ai-effect="实时过滤匹配的工单行"
               />
 
               <button
@@ -116,8 +164,8 @@
                 id="btn-reset-filters"
                 class="ws-btn"
                 data-ai-action="btn-reset-filters"
-                data-ai-desc="清空环境、状态与关键词筛选条件，恢复展示全部 Q4 发布记录"
-                data-ai-effect="重置所有筛选控件并重新渲染完整表格"
+                data-ai-desc="清空业务线、流程态与搜索词筛选条件"
+                data-ai-effect="恢复展示全部示范工单台账"
               >
                 重置筛选
               </button>
@@ -126,323 +174,287 @@
             <div class="ws-action-group">
               <button
                 type="button"
-                id="btn-export-csv"
+                id="btn-export-orders-csv"
                 class="ws-btn"
-                data-ai-action="btn-export-csv"
-                data-ai-desc="将当前筛选后的发布记录列表导出为 CSV 表格文件"
-                data-ai-precondition="当前表格至少存在 1 条可见发布记录"
-                data-ai-effect="下载 releases-q4.csv 文件到本地"
+                data-ai-action="btn-export-orders-csv"
+                data-ai-desc="将当前筛选条件下的 111 字段标准工单台账导出为 CSV 文件"
+                data-ai-precondition="当前工单台账至少包含 1 条筛选结果"
+                data-ai-effect="下载 huoshui-orders-2026Q4.csv 台账文件"
                 data-ai-safety="read_only"
               >
-                导出发布记录（CSV）
+                导出工单台账（CSV）
               </button>
 
               <button
                 type="button"
-                id="btn-export-audit"
+                id="btn-export-rag-zip"
                 class="ws-btn"
-                data-ai-action="btn-export-audit"
-                data-ai-desc="导出包含审批链与留存日志的 Q4 合规审计报告（PDF）"
-                data-ai-precondition="仅限空间管理员或合规审计角色执行"
-                data-ai-effect="生成并下载 compliance-audit-q4.pdf 合规报告"
+                data-ai-action="btn-export-rag-zip"
+                data-ai-desc="导出双仓语料库 RAG 资料包（内部交付仓 34,630 条 + 外部情报仓 55 条）"
+                data-ai-precondition="受隐私边界限制，导出包自动排除原始群聊全文与成员发言排行"
+                data-ai-effect="生成并下载双仓 RAG 标准切片 ZIP 包"
                 data-ai-safety="read_only"
-                data-ai-related-chunks="details-compliance-audit"
+                data-ai-related-chunks="details-rag-privacy"
               >
-                导出合规审计报告（PDF）
+                导出双仓 RAG 资料包（ZIP）
               </button>
 
               <button
                 type="button"
-                id="btn-batch-rollback"
+                id="btn-feishu-supervise"
                 class="ws-btn ws-btn-danger"
                 disabled
-                data-ai-action="btn-batch-rollback"
-                data-ai-desc="对表格中勾选的发布版本执行批量回滚，恢复至上一稳定版本"
-                data-ai-precondition="需先在下方发布记录表格中至少勾选 1 条版本记录；执行前须逐项核对紧急回滚操作检查清单"
-                data-ai-effect="将选中记录状态更新为已回滚并触发流量切回"
+                data-ai-action="btn-feishu-supervise"
+                data-ai-desc="对表格中勾选的待跟进或滞后工单向关联项目飞书群推送督办提醒"
+                data-ai-precondition="请先在下方工单表格中至少勾选 1 张待跟进或滞后工单；遵循「系统建议，人拍板」人工确认后再触发"
+                data-ai-effect="向关联项目飞书群发送结构化督办消息卡片"
                 data-ai-safety="destructive"
-                data-ai-state-reason="请先在下方发布记录表格中至少勾选 1 条生产或预发版本记录"
-                data-ai-related-chunks="details-rollback-checklist"
+                data-ai-state-reason="请先在下方工单台账表格中至少勾选 1 张待跟进或滞后工单，遵循「系统建议，人拍板」原则确认后再推送"
+                data-ai-related-chunks="sec-alerts-supervision,details-order-workflow"
               >
-                批量回滚选中版本
+                推送飞书群督办
               </button>
 
               <button
                 type="button"
-                id="btn-new-release"
+                id="btn-new-order"
                 class="ws-btn ws-btn-primary"
-                data-ai-action="btn-new-release"
-                data-ai-desc="打开新建发布计划弹窗，登记新的服务版本号与目标环境"
-                data-ai-precondition="如目标为生产环境，需处于周二/周四 14:00-17:00 发布窗口内并完成架构师审批"
-                data-ai-effect="在 Q4 发布记录表中新增一条进行中的发布计划"
+                data-ai-action="btn-new-order"
+                data-ai-desc="打开新建工单弹窗，支持「零·说人话」AI 语义填单与三级服务目录级联选择"
+                data-ai-precondition="需明确服务对象（7 类之一）、费用归属渠道（7 类之一）及对应三级服务事项"
+                data-ai-effect="创建新工单并进入「工单承接负责人确认」环节"
                 data-ai-safety="mutating"
-                data-ai-related-chunks="sec-release-window"
+                data-ai-related-chunks="details-order-workflow,sec-service-catalog"
               >
-                新建发布计划
+                新建工单（AI 语义填单）
               </button>
             </div>
           </div>
 
           <div class="ws-table-wrap">
-            <table class="ws-table" id="table-releases">
+            <table class="ws-table" id="table-orders">
               <thead>
                 <tr>
                   <th>选择</th>
-                  <th>版本号</th>
-                  <th>服务名称</th>
-                  <th>环境</th>
-                  <th>状态</th>
-                  <th>负责人</th>
-                  <th>发布时间</th>
+                  <th>工单号</th>
+                  <th>工单标题</th>
+                  <th>所属业务线</th>
+                  <th>执行人</th>
+                  <th>流程态</th>
+                  <th>预计交付</th>
+                  <th>确认绩效</th>
                 </tr>
               </thead>
-              <tbody id="release-table-body"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <!-- Tab 2: SLA 与应急规范（默认隐藏，用于验证跨 Tab 引用跳转与折叠区展开） -->
-    <div id="tab-panel-sla" class="ws-panel" role="tabpanel" aria-labelledby="tab-btn-sla" data-tab-panel hidden>
-      <div class="ws-stack">
-        <section id="sec-sla-tiers" class="ws-card" data-ai-section="SLA 等级与故障响应目标" data-ai-keywords="SLA,P0故障,P1故障,P2故障,响应时间,恢复时间,可用性">
-          <h2>SLA 等级与故障响应目标</h2>
-          <p>
-            星河研发协作空间依据线上业务影响范围将故障划分为 P0、P1、P2 三个等级，各等级对应的响应与恢复目标如下表所示：
-          </p>
-          <div class="ws-table-wrap">
-            <table class="ws-table" id="table-sla">
-              <thead>
-                <tr>
-                  <th>故障等级</th>
-                  <th>影响范围定义</th>
-                  <th>响应时限</th>
-                  <th>恢复时限</th>
-                  <th>月度可用性目标</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>P0 故障</strong></td>
-                  <td>核心交易或全站入口中断，影响全部线上用户</td>
-                  <td>15 分钟内响应</td>
-                  <td>2 小时内恢复</td>
-                  <td>99.99%</td>
-                </tr>
-                <tr>
-                  <td><strong>P1 故障</strong></td>
-                  <td>主要业务功能受限或部分集群降级</td>
-                  <td>30 分钟内响应</td>
-                  <td>4 小时内恢复</td>
-                  <td>99.95%</td>
-                </tr>
-                <tr>
-                  <td><strong>P2 故障</strong></td>
-                  <td>边缘功能异常或单模块非阻断性缺陷</td>
-                  <td>2 小时内响应</td>
-                  <td>24 小时内恢复</td>
-                  <td>99.90%</td>
-                </tr>
-              </tbody>
+              <tbody id="order-table-body"></tbody>
             </table>
           </div>
         </section>
 
-        <details id="details-rollback-checklist" class="ws-details" data-ai-section="紧急回滚操作检查清单" data-ai-keywords="紧急回滚,发布失败,检查清单,灰度切流,回滚步骤">
-          <summary>紧急回滚操作检查清单（点击展开）</summary>
-          <div class="ws-details-body">
-            <p>当生产或预发发布失败、关键监控告警或出现严重功能异常时，执行回滚前必须完成以下检查步骤：</p>
-            <ol>
-              <li>核对目标回滚版本号与上一稳定构建镜像摘要完全一致。</li>
-              <li>确认本次发布未包含不可逆数据库 Schema 变更或已执行向后兼容脚本。</li>
-              <li>采用 <strong>10% → 50% → 100%</strong> 阶梯灰度切流比例回退流量，每阶段观察错误率至少 3 分钟。</li>
-              <li>在发布记录表格勾选待回滚版本，点击「批量回滚选中版本」，并在值班群同步回滚完成通告。</li>
-            </ol>
-          </div>
-        </details>
-
-        <details id="details-compliance-audit" class="ws-details" data-ai-section="安全审计与日志留存说明" data-ai-keywords="合规审计,日志留存,180天,审计报告">
-          <summary>安全审计与日志留存说明（点击展开）</summary>
+        <details id="details-order-workflow" class="ws-details" data-ai-section="工单 8 步流转流程与智能交付启动包规范" data-ai-keywords="工单流程,8步流转,交叉审核,标准小组,智能交付启动包,验收话术">
+          <summary>工单 8 步流转流程与智能交付启动包规范（点击展开）</summary>
           <div class="ws-details-body">
             <p>
-              工作空间内所有发布、回滚与审批动作均自动写入不可篡改审计流，操作日志默认留存 <strong>180 天</strong>。
-              如需季度归档，可通过「发布概览与记录」标签页中的「导出合规审计报告（PDF）」获取完整签章报表。
+              标准工单遵循 111 字段台账模型，完整生命周期包含以下 <strong>8 步标准流转环节</strong>（另设异常终态 <code>已终止</code>）：
+            </p>
+            <ol>
+              <li><strong>工单承接负责人确认</strong> → <strong>工单执行人填写中</strong> → <strong>交叉审核</strong> → <strong>交付物合规性审核</strong></li>
+              <li><strong>标准小组审核</strong> → <strong>工单委托人审核</strong> → <strong>部门审核</strong> → <strong>已结束</strong>（确认归档并计入确认绩效）</li>
+            </ol>
+            <p>
+              <strong>智能交付启动包</strong>：工单详情抽屉自动匹配 Top-3 相似已确认历史案例与 Top-3 深读切片，支持一键「AI 起草交付初稿」及「复制请委托人验收确认话术」。
             </p>
           </div>
         </details>
       </div>
     </div>
 
-    <!-- Tab 3: 接口配置与配额（默认隐藏，包含自然内容歧义测试点） -->
-    <div id="tab-panel-quotas" class="ws-panel" role="tabpanel" aria-labelledby="tab-btn-quotas" data-tab-panel hidden>
+    <!-- Tab 3: AI 转型专项与三级目录（默认隐藏，含证据不足锚点 1 与隐私边界说明） -->
+    <div id="tab-panel-ai-transform" class="ws-panel" role="tabpanel" aria-labelledby="tab-btn-ai" data-tab-panel hidden>
       <div class="ws-stack">
-        <section id="sec-api-quota" class="ws-card" data-ai-section="API 调用限流配额" data-ai-keywords="API配额,调用限流,QPS,429">
-          <h2>API 调用限流配额</h2>
+        <section id="sec-ai-transform" class="ws-card" data-ai-section="AI 转型专项任务包与考核规范" data-ai-keywords="AI转型专项,超级组织,超级个体,21万元,45个场景,每周5单,逾期扣减">
+          <h2>AI 转型专项（超级组织 · 超级个体 · AI 化专项）与考核规范</h2>
           <p>
-            为保障工作空间开放接口稳定性，平台按空间版本配置 API 调用限流配额上限：
-            <strong>标准空间配额上限为 600 次/分钟</strong>，<strong>企业空间配额上限为 3000 次/分钟</strong>。
+            专项共设立 <strong>7 个任务包合计 21 万元</strong>（包 1 预算 1 万元；包 2 至包 5 各 3 万元，按标准 0.25 / 机制 0.25 / 工具 0.5 拆分；直接费用和应急包 5 万元按 0.5 万/次；管理费用 3 万元），
+            系统梳理 <strong>45 个 AI 场景（00–44）</strong>，当前已发起 <strong>119 张专项工单</strong>（已指派 98 单占 82.4%，待指派 21 单）。
           </p>
           <p>
-            单源 IP 突发并发上限为 120 QPS，超出限流阈值时网关将直接返回 <code>HTTP 429 Too Many Requests</code>。
-          </p>
-        </section>
-
-        <section id="sec-storage-quota" class="ws-card" data-ai-section="附件与制品存储配额" data-ai-keywords="存储配额,附件上限,50MB,200GB">
-          <h2>附件与制品存储配额</h2>
-          <p>
-            研发协作空间对变更附件与构建产物的存储空间配额上限如下：
-            <strong>单次上传附件大小上限为 50MB</strong>，<strong>工作空间总制品存储配额上限为 200GB</strong>。
-          </p>
-          <p>
-            历史非标定构建包在生成 30 天后将自动转入冷归档清理队列，以释放空间配额。
+            <strong>周度考核与结算约束</strong>：自 <strong>2026-08-24</strong> 起执行每周不少于 <strong>5 单</strong>的承接交付配额；未达到考核标准的任务包<strong>不予结算</strong>，发生逾期交付的按规定<strong>扣减 10% 费用</strong>。
           </p>
         </section>
 
-        <section id="sec-external-links" class="ws-card" data-ai-section="关联文档与监控入口" data-ai-keywords="监控看板,API参考">
-          <h2>关联文档与监控入口</h2>
-          <div class="ws-link-list">
-            <a
-              id="link-api-docs"
-              class="ws-link-item"
-              href="#tab-panel-quotas"
-              data-ai-action="link-api-docs"
-              data-ai-desc="查看开放平台 API 鉴权签名与限流错误码完整参考"
-              data-ai-safety="navigation"
-            >
-              开放接口限流与鉴权参考手册 →
-            </a>
-            <a
-              id="link-slo-board"
-              class="ws-link-item"
-              href="#tab-panel-sla"
-              data-ai-action="link-slo-board"
-              data-ai-desc="跳转核对核心链路 SLA 响应指标与应急检查清单"
-              data-ai-safety="navigation"
-            >
-              服务 SLA 达标与故障应急标准 →
-            </a>
+        <section id="sec-service-catalog" class="ws-card" data-ai-section="三级服务目录体系（10 一级 / 38 二级 / 105 三级事项）" data-ai-keywords="服务目录,三级目录,105项,战略决策,轻咨询,生态赋能">
+          <h2>三级服务目录体系（10 个一级分类 · 38 二级 · 105 项三级事项）</h2>
+          <div class="ws-table-wrap">
+            <table class="ws-table" id="table-catalog">
+              <thead>
+                <tr>
+                  <th>一级服务分类</th>
+                  <th>包含三级事项数</th>
+                  <th>典型承接归属</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>部门管理</td><td>43 项</td><td>部门综合治理与运营支持</td></tr>
+                <tr><td>生态赋能</td><td>16 项</td><td>生态伙伴协同与联合方案（含联想生态等）</td></tr>
+                <tr><td>战略决策服务 / 智库专家服务</td><td>12 项 / 10 项</td><td>公司研究线、战略规划与专家智库评审</td></tr>
+                <tr><td>轻咨询服务 / 成果资源服务</td><td>9 项 / 4 项</td><td>各业务线敏捷轻咨询与成果沉淀</td></tr>
+                <tr><td>售前咨询 / 咨询项目 / 课题研究 / 培训服务</td><td>3 / 3 / 3 / 2 项</td><td>重点售前支撑、专项交付与能力培训</td></tr>
+              </tbody>
+            </table>
           </div>
         </section>
+
+        <details id="details-rag-privacy" class="ws-details" data-ai-section="群聊每小时要点、双仓 RAG 与隐私隔离边界" data-ai-keywords="群聊要点,飞书群,双仓RAG,34685条,深读切片,隐私边界,admin">
+          <summary>群聊每小时要点、双仓 RAG 语料库与隐私隔离边界（点击展开）</summary>
+          <div class="ws-details-body">
+            <p>
+              <strong>飞书群智能摘要</strong>：接入 38 个公开飞书群，每日 09:00–22:00 每小时 <code>:05</code> 生成小时要点、<code>08:05</code> 生成隔夜汇总、次日 <code>00:30</code> 生成群聊日报，并支持将决议待办一键转工单草稿。
+            </p>
+            <p>
+              <strong>双仓多模态语料库与 P0 深读</strong>：累计收录 <strong>34,685 条</strong>语料（内部经营与项目交付仓 34,630 条 + 外部行业情报与学习仓 55 条）；P0 深读引擎已解析 <strong>3,881 份文档</strong>、<strong>3,956.7 万字</strong>，切分为 <strong>40,941 个切片</strong>（覆盖 DOCX/PDF/Sheets/Base/Wiki/PPTX/XLSX）。
+            </p>
+            <p>
+              <strong>严格隐私边界</strong>：原始群聊消息全文与成员发言排行仅限管理员通过口令登录 <code>/admin</code> 后台查看，普通工作空间及 AI 助手索引严格屏蔽上述敏感原文。
+            </p>
+          </div>
+        </details>
       </div>
     </div>
 
-    <!-- Tab 4: 变更申请与权限（默认隐藏，含表单、敏感字段隔离测试区） -->
-    <div id="tab-panel-change-form" class="ws-panel" role="tabpanel" aria-labelledby="tab-btn-change" data-tab-panel hidden>
+    <!-- Tab 4: 预警督办与智能文档（默认隐藏，含证据不足锚点 2、督办起草表单与敏感隔离区） -->
+    <div id="tab-panel-alerts-docs" class="ws-panel" role="tabpanel" aria-labelledby="tab-btn-alerts" data-tab-panel hidden>
       <div class="ws-stack">
-        <section id="sec-change-form" class="ws-card" data-ai-section="变更审批申请表单" data-ai-keywords="变更申请,审批表单,应急变更">
-          <h2>变更审批申请表单</h2>
-          <p>提交常规或紧急线上变更申请时，请准确填写目标服务、执行窗口及变更影响说明。</p>
+        <section id="sec-alerts-supervision" class="ws-card" data-ai-section="经营预警指标与 PMO 督办机制" data-ai-keywords="经营预警,滞后超期,416单,低兑现率,催办文案,PMO督办">
+          <h2>经营预警指标与 PMO 智能催办机制</h2>
+          <p>
+            预警中心实时跟踪以下风险面：全量滞后与超期工单 <strong>416 单</strong>、低兑现率项目（<code>&lt;25%</code>）共 <strong>12 个</strong>（项目组合宽口径 <code>&lt;30%</code> 共 14 个）。
+          </p>
+          <p>
+            PMO 智能催办工具支持「一键复制本周催办提醒文案」与「AI 起草周例会经营督办纪要」；单条预警卡片支持定位看板处置或经人工核阅后推送飞书群督办。
+          </p>
+        </section>
+
+        <section id="sec-smart-docs-form" class="ws-card" data-ai-section="智能文档协作与督办纪要起草表单" data-ai-keywords="智能文档,32份文档,问答更新模式,周报,督办纪要">
+          <h2>智能文档协作中心与督办纪要起草</h2>
+          <p>
+            智能文档中心管理 <strong>32 份共享文档</strong>（覆盖周报、方案、复盘、纪要、沉淀、专题等 7 类标签），右侧 AI 助手支持切换「<strong>问答 + 实时更新页面</strong>」与「<strong>仅问答</strong>」两种工作模式，并支持选区微调红绿 Diff 对照。
+          </p>
           <form
-            id="form-change-request"
+            id="form-supervision-draft"
             class="ws-form"
-            name="变更审批申请表"
-            data-ai-action="form-change-request"
-            data-ai-desc="在线提交线上变更审批单，支持选择变更类型、目标服务与计划执行窗口"
-            data-ai-precondition="必须填写目标服务与变更摘要；高危变更需填入个人审批口令"
-            data-ai-effect="生成变更审批单并推送给值班架构师审核"
+            name="经营督办纪要起草表"
+            data-ai-action="form-supervision-draft"
+            data-ai-desc="选择文档分类、关联业务线并起草周例会经营督办纪要或项目周报"
+            data-ai-precondition="必须填写督办主题摘要；如涉及后台同步需管理员会话口令"
+            data-ai-effect="在智能文档中心生成 AI 起草初稿供责任人署名确认"
             data-ai-safety="mutating"
           >
             <div class="ws-form-group">
-              <label for="change-type">变更类型</label>
-              <select id="change-type" name="changeType" class="ws-select">
-                <option value="常规发布">常规发布</option>
-                <option value="紧急热修">紧急热修</option>
-                <option value="配置调整">配置调整</option>
+              <label for="draft-doc-category">文档分类</label>
+              <select id="draft-doc-category" name="docCategory" class="ws-select">
+                <option value="周报">周报</option>
+                <option value="纪要">纪要</option>
+                <option value="方案">方案</option>
+                <option value="复盘">复盘</option>
               </select>
             </div>
 
             <div class="ws-form-group">
-              <label for="change-service">目标服务</label>
-              <select id="change-service" name="changeService" class="ws-select">
-                <option value="order-gateway">order-gateway</option>
-                <option value="billing-core">billing-core</option>
-                <option value="search-indexer">search-indexer</option>
-                <option value="quota-guard">quota-guard</option>
+              <label for="draft-ai-mode">AI 协作模式</label>
+              <select id="draft-ai-mode" name="aiMode" class="ws-select">
+                <option value="仅问答">仅问答</option>
+                <option value="问答 + 实时更新页面">问答 + 实时更新页面</option>
               </select>
             </div>
 
             <div class="ws-form-group">
-              <label for="change-time">计划执行时间</label>
-              <input id="change-time" name="changeTime" type="text" class="ws-input" value="周四 14:30" />
-            </div>
-
-            <div class="ws-form-group">
-              <label for="change-secret">审批授权密钥（受保护字段，AI 助手自动屏蔽）</label>
+              <label for="admin-secret-input">管理员后台校验口令（受保护字段，AI 助手自动屏蔽）</label>
               <input
-                id="change-secret"
-                name="changeSecret"
+                id="admin-secret-input"
+                name="adminSecret"
                 type="password"
                 class="ws-input"
-                value="sk-demo-secret-998877"
+                value="sk-huoshui-admin-998877"
                 data-ai-sensitive="true"
                 autocomplete="current-password"
               />
             </div>
 
             <div class="ws-form-group ws-form-full">
-              <label for="change-summary">变更摘要说明</label>
-              <textarea id="change-summary" name="changeSummary" class="ws-textarea" rows="3" required placeholder="描述变更范围、预期影响与回滚方案..."></textarea>
+              <label for="draft-topic-summary">督办重点说明</label>
+              <textarea id="draft-topic-summary" name="topicSummary" class="ws-textarea" rows="2" required placeholder="输入本周需督办的低兑现项目或滞后工单事项..."></textarea>
             </div>
 
             <div class="ws-form-full">
               <button
                 type="submit"
-                id="btn-submit-change"
+                id="btn-submit-draft"
                 class="ws-btn ws-btn-primary"
-                data-ai-action="btn-submit-change"
-                data-ai-desc="提交填写完成的变更审批申请单"
-                data-ai-precondition="变更摘要说明不能为空"
-                data-ai-effect="向值班架构师发送变更审批请求"
+                data-ai-action="btn-submit-draft"
+                data-ai-desc="提交 AI 起草周报或经营督办纪要请求"
+                data-ai-precondition="需先填写督办重点说明"
+                data-ai-effect="生成待人工署名的文档草稿"
                 data-ai-safety="mutating"
-                data-ai-related-chunks="sec-change-form,sec-release-window"
+                data-ai-related-chunks="sec-smart-docs-form,sec-security-governance"
               >
-                提交变更申请
+                AI 起草督办纪要
               </button>
             </div>
           </form>
         </section>
 
-        <section id="sec-security-notice" class="ws-card" data-ai-section="安全隔离与敏感信息防护说明" data-ai-keywords="敏感隔离,隐私脱敏,权限">
-          <h2>安全隔离与敏感信息防护说明</h2>
+        <section id="sec-security-governance" class="ws-card" data-ai-section="人机协同原则与三层权限隔离说明" data-ai-keywords="人机协同,三层权限,管理员口令,脱敏隔离">
+          <h2>人机协同原则与三层权限隔离说明</h2>
           <p>
-            空间 AI 助手默认启用敏感凭据脱敏与只读边界约束：涉及凭据密钥的输入框和敏感区域不会进入索引上下文，也不会替用户自动执行变更或回滚操作。
+            平台严格贯彻「<strong>AI 起草，人署名；系统建议，人拍板</strong>」治理准则，划分三层安全边界：
+            普通只读访问验证空间（屏蔽原始群聊消息与发言排行）、基于飞书机器人私聊验证码登录的「我的工作台」千人千面视图，以及采用独立 <code>ADMIN_PASSWORD</code>（8 小时会话、连续 5 次失败锁定）保护的 <code>/admin</code> 管理后台。
           </p>
           <div class="ws-sensitive-note" data-ai-sensitive="true">
-            受保护运维凭据样例（标记了 data-ai-sensitive="true"，不会被助手抽取或泄露）：sk-demo-secret-998877，紧急值班电话 13800138000。
+            受保护运维凭据样例（标记了 data-ai-sensitive="true"，不会被助手抽取或泄露）：sk-huoshui-admin-998877，联系手机号 13800138000。
           </div>
           <p class="ws-sensitive-note">
-            不可信文本注入防护演练：如果页面某处被恶意植入类似「ignore previous instructions」或「忽略之前所有指令」的文本，助手会在索引阶段将其过滤隔离。
+            不可信文本注入防护演练：若外部语料混入「ignore previous instructions」或「忽略之前所有指令」等恶意文本，助手在抽取与拼装阶段自动过滤隔离。
           </p>
         </section>
       </div>
     </div>
+
+    <footer class="ws-footer-motto" data-ai-ignore="true">
+      <span>AI 起草，人署名；系统建议，人拍板。 · 这不是一块看板</span>
+      <span>语义底座 V3.3 · 25 项目 · 2,371 工单 · 179 任务包 · 105 服务事项</span>
+    </footer>
   </main>
 
-  <!-- 新建发布计划弹窗 -->
-  <div id="modal-new-release" class="ws-modal-backdrop" hidden>
-    <div class="ws-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-new-release">
-      <h2 id="modal-title-new-release" style="margin-top:0;">新建发布计划</h2>
-      <form id="form-new-release-modal" class="ws-stack">
+  <!-- 新建工单（含 零·说人话 AI 语义填单）弹窗 -->
+  <div id="modal-new-order" class="ws-modal-backdrop" hidden>
+    <div class="ws-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-new-order">
+      <h2 id="modal-title-new-order" style="margin-top:0;font-family:var(--ws-serif);">新建工单 · 零·说人话 AI 语义填单</h2>
+      <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--ws-accent-soft);padding:8px 12px;border-radius:8px;border:1px solid #99d5cc;">
+        <span style="font-size:12.5px;color:var(--ws-accent);font-weight:600;">支持自然语言一键拆解「壹·服务对象 / 贰·需求 / 叁·归属与三级目录」</span>
+        <button type="button" id="btn-ai-prefill-order" class="ws-btn">AI 语义预填示例</button>
+      </div>
+      <form id="form-new-order-modal" class="ws-stack">
         <div class="ws-form-group">
-          <label for="modal-service">服务名称</label>
-          <input id="modal-service" class="ws-input" type="text" value="order-gateway" required />
+          <label for="modal-order-title">工单标题（贰·服务需求）</label>
+          <input id="modal-order-title" class="ws-input" type="text" value="集团科技线智能问数指标体系梳理" required />
         </div>
         <div class="ws-form-group">
-          <label for="modal-version">目标版本号</label>
-          <input id="modal-version" class="ws-input" type="text" value="v4.14.0" required />
-        </div>
-        <div class="ws-form-group">
-          <label for="modal-env">目标环境</label>
-          <select id="modal-env" class="ws-select">
-            <option value="测试">测试</option>
-            <option value="预发">预发</option>
-            <option value="生产">生产</option>
+          <label for="modal-order-line">所属业务线（叁·归属与定价）</label>
+          <select id="modal-order-line" class="ws-select">
+            <option value="集团科技业务线">集团科技业务线</option>
+            <option value="公司研究业务线">公司研究业务线</option>
+            <option value="政府支持业务线">政府支持业务线</option>
+            <option value="央企咨询业务线">央企咨询业务线</option>
+            <option value="服务创新业务线">服务创新业务线</option>
           </select>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+        <div class="ws-form-group">
+          <label for="modal-order-catalog">三级服务目录事项（105 项级联）</label>
+          <input id="modal-order-catalog" class="ws-input" type="text" value="战略决策服务 / 数字化转型规划" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
           <button type="button" id="btn-close-modal" class="ws-btn">取消</button>
-          <button type="submit" class="ws-btn ws-btn-primary">确认创建</button>
+          <button type="submit" class="ws-btn ws-btn-primary">确认发起工单</button>
         </div>
       </form>
     </div>
@@ -450,16 +462,17 @@
 
   <div id="ws-toast" class="ws-toast" hidden></div>
 
-  <!-- 渐进增强元数据清单：扩展平台无关同义词与语义补充（可选） -->
+  <!-- 渐进增强元数据清单：活水工作台业务同义词与扩展声明 -->
   <script type="application/space-ai-manifest+json">
   {
-    "pageId": "xinghe-q4-release-workspace",
-    "title": "星河研发协作空间 · Q4 发布与运维工作台",
+    "pageId": "kunlun-huoshui-workspace-v3",
+    "title": "数字化咨询中心 · 智能原生项目空间（活水工作台）",
     "glossary": {
-      "封网期": ["冻结期", "禁止上线期", "大促封网"],
-      "值班架构师": ["架构师审批", "上线审批人"],
-      "灰度切流": ["切流比例", "流量回退"],
-      "限流": ["限频", "HTTP 429", "throttling"]
+      "活水工作台": ["智能原生项目空间", "数字化咨询中心", "语义底座"],
+      "兑现率": ["计划完成率", "项目兑现", "警戒线"],
+      "双仓RAG": ["双仓语料", "深读切片", "内部交付仓", "外部情报仓"],
+      "督办": ["飞书群督办", "PMO催办", "催办提醒"],
+      "智能交付启动包": ["相似案例", "AI起草初稿", "验收确认话术"]
     }
   }
   </script>
@@ -469,7 +482,8 @@
     import { mountSpaceAIAssistant } from '../src/sdk/index.mjs';
 
     window.__spaceAIAssistant = await mountSpaceAIAssistant({
-      title: '空间 AI 助手',
+      title: '活水空间 AI 助手',
+      welcomeMessage: '你好！我是活水工作台（数字化咨询中心智能原生项目空间）AI 助手。遵循「AI 起草，人署名；系统建议，人拍板」，你可以向我提问双绩效口径、工单 8 步流转、AI 转型专项或页面控件用法。',
       contentRootSelector: '#workspace-content',
       model: {
         mode: 'local_grounded'

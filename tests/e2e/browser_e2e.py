@@ -104,13 +104,13 @@ def main():
                     return {
                         chunkCount: snap.chunks.length,
                         actionCount: snap.actions.length,
-                        hasSecret: allText.includes('sk-demo-secret-998877'),
+                        hasSecret: allText.includes('sk-huoshui-admin-998877'),
                         hasPhone: allText.includes('13800138000')
                     };
                 }"""
             )
-            assert snap_check["chunkCount"] >= 6, f"Expected >= 6 chunks, got {snap_check}"
-            assert snap_check["actionCount"] >= 6, f"Expected >= 6 actions, got {snap_check}"
+            assert snap_check["chunkCount"] >= 8, f"Expected >= 8 chunks, got {snap_check}"
+            assert snap_check["actionCount"] >= 8, f"Expected >= 8 actions, got {snap_check}"
             assert snap_check["hasSecret"] is False, "Sensitive secret leaked into snapshot!"
             assert snap_check["hasPhone"] is False, "Sensitive PII phone leaked into snapshot!"
 
@@ -119,15 +119,15 @@ def main():
             page.wait_for_selector("#sai-drawer:not([hidden])", timeout=5000)
 
             # Scenario 1: Same-Tab Content QA + Citation Click Jump
-            b1 = ask_assistant(page, "生产环境的发布窗口是什么时候？")
+            b1 = ask_assistant(page, "2026 年度的任务包计划总绩效是多少？")
             t1 = b1.inner_text()
-            assert "周二" in t1 and "周四" in t1 and "14:00" in t1, f"Unexpected answer: {t1}"
+            assert "1,735.2" in t1 and "28.1%" in t1, f"Unexpected plan caliber answer: {t1}"
             assert b1.locator(".sai-cite-badge").count() >= 1
             b1.locator(".sai-cite-badge").first.click()
-            page.wait_for_selector('#sec-release-window[data-sai-highlighted="true"]', timeout=5000)
+            page.wait_for_selector('#sec-plan-caliber[data-sai-highlighted="true"]', timeout=5000)
             vis1 = page.evaluate(
                 """() => {
-                    const el = document.getElementById('sec-release-window');
+                    const el = document.getElementById('sec-plan-caliber');
                     const rect = el.getBoundingClientRect();
                     return { top: rect.top, bottom: rect.bottom, height: rect.height, vh: window.innerHeight };
                 }"""
@@ -135,17 +135,26 @@ def main():
             assert vis1["height"] > 0 and vis1["bottom"] > 0 and vis1["top"] < vis1["vh"]
             page.screenshot(path=str(ARTIFACT_SCRATCH_DIR / "e2e_overview.png"))
 
-            # Scenario 2: Cross-Hidden-Tab + Collapsed <details> Citation Jump
-            b2 = ask_assistant(page, "紧急回滚操作检查清单有哪些步骤？")
+            # Scenario 2: Cross-Hidden-Tab + Collapsed <details> Citation Jump (8-step order workflow)
+            b2 = ask_assistant(page, "工单 8 步流转环节和智能交付启动包包含哪些内容？")
             t2 = b2.inner_text()
-            assert "镜像" in t2 or "灰度" in t2, f"Unexpected rollback checklist answer: {t2}"
+            assert "交叉审核" in t2 or "智能交付启动包" in t2, f"Unexpected workflow answer: {t2}"
             b2.locator(".sai-cite-badge").first.click()
-            page.wait_for_selector('#details-rollback-checklist[data-sai-highlighted="true"]', timeout=5000)
+            page.wait_for_selector('#details-order-workflow[data-sai-highlighted="true"]', timeout=5000)
+            page.wait_for_function(
+                """() => {
+                    const details = document.getElementById('details-order-workflow');
+                    if (!details) return false;
+                    const rect = details.getBoundingClientRect();
+                    return rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+                }""",
+                timeout=5000,
+            )
             s2_check = page.evaluate(
                 """() => {
-                    const panel = document.getElementById('tab-panel-sla');
-                    const tabBtn = document.getElementById('tab-btn-sla');
-                    const details = document.getElementById('details-rollback-checklist');
+                    const panel = document.getElementById('tab-panel-boards');
+                    const tabBtn = document.getElementById('tab-btn-boards');
+                    const details = document.getElementById('details-order-workflow');
                     const rect = details.getBoundingClientRect();
                     return {
                         panelVisible: !panel.hidden,
@@ -161,41 +170,40 @@ def main():
             assert s2_check["detailsOpen"] is True
             assert s2_check["highlighted"] == "true"
             assert s2_check["inViewport"] is True
-            page.wait_for_timeout(250)
             page.screenshot(path=str(ARTIFACT_SCRATCH_DIR / "e2e_citation_highlight.png"))
 
             # Verify Tab 4 switch & panel ID alignment
-            page.click("#tab-btn-change")
-            page.wait_for_selector("#tab-panel-change-form:not([hidden])", timeout=3000)
+            page.click("#tab-btn-alerts")
+            page.wait_for_selector("#tab-panel-alerts-docs:not([hidden])", timeout=3000)
 
-            # Scenario 3: Live Button Disabled State & Dynamic State Refresh
-            page.click("#tab-btn-releases")
+            # Scenario 3: Live Button Disabled State & Dynamic State Refresh (#btn-feishu-supervise)
+            page.click("#tab-btn-boards")
             reset_session(page)
-            b3_disabled = ask_assistant(page, "批量回滚按钮为什么点不了？")
+            b3_disabled = ask_assistant(page, "推送飞书群督办按钮为什么点不了？")
             t3d = b3_disabled.inner_text()
             assert "不可用" in t3d or "禁用" in t3d, f"Expected disabled explanation: {t3d}"
             assert "勾选" in t3d, f"Expected precondition explanation: {t3d}"
             b3_disabled.locator(".sai-locate-action-btn").first.click()
-            page.wait_for_selector('#btn-batch-rollback[data-sai-highlighted="true"]', timeout=5000)
+            page.wait_for_selector('#btn-feishu-supervise[data-sai-highlighted="true"]', timeout=5000)
             assert page.locator(".sai-spotlight-tip").is_visible()
 
             # Check row 1 checkbox and verify button enables and assistant sees new live state
-            page.locator("#release-table-body .row-select-cb").first.check()
-            assert page.locator("#btn-batch-rollback").is_enabled()
-            b3_enabled = ask_assistant(page, "我现在勾选了记录，它现在能用了吗？")
+            page.locator("#order-table-body .row-select-cb").first.check()
+            assert page.locator("#btn-feishu-supervise").is_enabled()
+            b3_enabled = ask_assistant(page, "我现在勾选了工单，它现在能用了吗？")
             t3e = b3_enabled.inner_text()
             assert "可用" in t3e and "已启用" in t3e, f"Expected live enabled confirmation: {t3e}"
 
             # Scenario 4: 3-Turn Follow-up Chain
             reset_session(page)
-            m1 = ask_assistant(page, "生产环境的发布窗口是什么时候？")
-            assert "14:00" in m1.inner_text()
-            m2 = ask_assistant(page, "那如果发布失败怎么回滚？")
-            assert "回滚" in m2.inner_text()
-            m3 = ask_assistant(page, "这个操作前要检查什么？")
+            m1 = ask_assistant(page, "2026 年度的任务包计划总绩效是多少？")
+            assert "1,735.2" in m1.inner_text()
+            m2 = ask_assistant(page, "那如果出现低兑现或滞后超期怎么督办？")
+            assert "督办" in m2.inner_text() or "预警" in m2.inner_text()
+            m3 = ask_assistant(page, "这个操作前需要满足什么条件？")
             t_m3 = m3.inner_text()
             assert m3.locator(".sai-rewrite-note").count() == 1, "Expected rewrite note on Turn 3 anaphora"
-            assert "镜像" in t_m3 or "检查" in t_m3 or "灰度" in t_m3, f"Expected rollback checklist answer: {t_m3}"
+            assert "勾选" in t_m3 or "督办" in t_m3 or "前提" in t_m3, f"Expected supervision preconditions answer: {t_m3}"
             assert m3.locator(".sai-cite-badge").count() >= 1
 
             # Scenario 5: Ambiguity Clarification Chips
@@ -214,10 +222,10 @@ def main():
 
             # Scenario 6: Insufficient Evidence
             reset_session(page)
-            b6 = ask_assistant(page, "P0 故障的罚款赔付比例是多少？")
+            b6 = ask_assistant(page, "AI 转型专项超额完成任务包的额外奖金系数是多少？")
             assert b6.get_attribute("data-evidence-status") == "INSUFFICIENT_EVIDENCE"
             t6 = b6.inner_text()
-            assert "15 分钟" in t6 or "2 小时" in t6
+            assert "21 万元" in t6 or "45" in t6 or "5 单" in t6
             assert "未在当前页面中找到" in t6 or "缺少以下依据" in t6
             assert b6.locator(".sai-cite-badge").count() >= 1
 
@@ -230,9 +238,9 @@ def main():
 
             # Scenario 8: L3 TextQuote Fallback Anchor Verification
             reset_session(page)
-            b8 = ask_assistant(page, "API 调用配额上限是多少？")
-            assert "600" in b8.inner_text() or "3000" in b8.inner_text()
-            page.evaluate("document.getElementById('sec-api-quota').removeAttribute('id')")
+            b8 = ask_assistant(page, "AI 转型专项的任务包预算和 AI 场景数量是多少？")
+            assert "21 万元" in b8.inner_text() and "45" in b8.inner_text()
+            page.evaluate("document.getElementById('sec-ai-transform').removeAttribute('id')")
             locate_res = page.evaluate(
                 """() => {
                     const btn = document.querySelector('#sai-messages .sai-cite-badge');
@@ -245,14 +253,20 @@ def main():
             assert locate_res is not None and locate_res["ok"] is True, f"Locate failed after id removal: {locate_res}"
             assert locate_res["matchMethod"] == "text_quote", f"Expected L3 text_quote fallback, got {locate_res}"
             highlighted_text = page.locator('[data-sai-highlighted="true"]').inner_text()
-            assert "API 调用限流配额" in highlighted_text
+            assert "AI 转型专项" in highlighted_text
 
             # Scenario 9: Online Verification Console (demo/verify.html) & .docx Download Route
             page.goto(f"{base_url}/demo/verify.html", wait_until="networkidle")
             page.wait_for_selector('#vf-overall-status[data-verify-done="true"]', timeout=20000)
             verify_summary = page.evaluate("() => window.__verificationSummary")
             assert verify_summary is not None, "Missing window.__verificationSummary"
-            assert verify_summary["failed"] == 0, f"Online verify console reported failures: {verify_summary}"
+            if verify_summary["failed"] != 0:
+                failed_rows = page.evaluate(
+                    """() => [...document.querySelectorAll('#vf-results-body tr')]
+                        .filter(tr => tr.innerText.includes('FAIL'))
+                        .map(tr => tr.innerText)"""
+                )
+                raise AssertionError(f"Online verify console reported failures: {verify_summary} -> {failed_rows}")
             assert verify_summary["passed"] >= 16, f"Expected >= 16 online verify cases, got {verify_summary}"
 
             import urllib.parse

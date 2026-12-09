@@ -82,7 +82,7 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
       .canvas {
         display: inline-block;
         background: #ffffff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #e5e0d5;
         border-radius: 10px;
         padding: 16px;
       }
@@ -97,34 +97,34 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
           </marker>
           <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5249"/>
           </marker>
         </defs>
 
         <!-- Top Host Layer -->
-        <rect x="24" y="18" width="415" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
-        <text x="231" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">宿主静态页面 DOM</text>
-        <text x="231" y="66" text-anchor="middle" font-size="12" fill="#475569">Tabs / 折叠区 &lt;details&gt; / 表格 / 表单 / 交互按钮</text>
+        <rect x="24" y="18" width="415" height="64" rx="8" fill="#f6f4ee" stroke="#64748b" stroke-width="1.5"/>
+        <text x="231" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">活水工作台宿主页面 DOM</text>
+        <text x="231" y="66" text-anchor="middle" font-size="12" fill="#475569">React SPA 多路由 / spaces 静态子空间 / 表格与表单</text>
 
-        <rect x="480" y="18" width="416" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+        <rect x="480" y="18" width="416" height="64" rx="8" fill="#f6f4ee" stroke="#64748b" stroke-width="1.5"/>
         <text x="688" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">渐进增强声明清单 (SCHEMA-06)</text>
         <text x="688" y="66" text-anchor="middle" font-size="12" fill="#475569">data-ai-* 微格式属性 &amp; application/space-ai-manifest+json</text>
 
         <!-- Core Engine Boundary -->
-        <rect x="24" y="114" width="872" height="304" rx="10" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6 4"/>
-        <text x="42" y="138" font-size="13" font-weight="700" fill="#1e3a8a">空间 AI 助手核心引擎（同构 ESM，浏览器 / Node.js 双运行）</text>
+        <rect x="24" y="114" width="872" height="304" rx="10" fill="#f6f4ee" stroke="#0f5249" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <text x="42" y="138" font-size="13" font-weight="700" fill="#0b3f38">空间 AI 助手核心引擎（同构 ESM，浏览器 / Node.js 双运行）</text>
 
         <!-- Row 1 inside Core -->
-        <rect x="44" y="156" width="250" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-        <text x="169" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">ARCH-01 页面内容与功能获取</text>
+        <rect x="44" y="156" width="250" height="70" rx="8" fill="#ecf6f4" stroke="#0f5249" stroke-width="1.5"/>
+        <text x="169" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#0b3f38">ARCH-01 页面内容与功能获取</text>
         <text x="169" y="205" text-anchor="middle" font-size="11.5" fill="#334155">PageExtractor + 实时状态同步</text>
 
         <rect x="334" y="156" width="250" height="70" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
         <text x="459" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">ARCH-07 安全与脱敏守卫</text>
-        <text x="459" y="205" text-anchor="middle" font-size="11.5" fill="#334155">SecurityGuard（PII / 注入 / 权限）</text>
+        <text x="459" y="205" text-anchor="middle" font-size="11.5" fill="#334155">SecurityGuard（三层权限 / 群聊隔离）</text>
 
-        <rect x="624" y="156" width="250" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-        <text x="749" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">ARCH-02 内容索引与混合检索</text>
+        <rect x="624" y="156" width="250" height="70" rx="8" fill="#ecf6f4" stroke="#0f5249" stroke-width="1.5"/>
+        <text x="749" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#0b3f38">ARCH-02 内容索引与混合检索</text>
         <text x="749" y="205" text-anchor="middle" font-size="11.5" fill="#334155">Tokenizer + BM25/RRF + 充分性评估</text>
 
         <!-- Row 2 inside Core -->
@@ -132,16 +132,16 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
         <text x="169" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ARCH-03 多轮会话管理</text>
         <text x="169" y="301" text-anchor="middle" font-size="11.5" fill="#475569">SessionManager（指代消解 / 滑窗）</text>
 
-        <rect x="334" y="252" width="250" height="70" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-        <text x="459" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">ARCH-04 模型编排与校验</text>
+        <rect x="334" y="252" width="250" height="70" rx="8" fill="#ecf6f4" stroke="#0f5249" stroke-width="2"/>
+        <text x="459" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#0b3f38">ARCH-04 模型编排与校验</text>
         <text x="459" y="301" text-anchor="middle" font-size="11.5" fill="#334155">ModelOrchestrator + 引用校验器</text>
 
-        <rect x="624" y="252" width="250" height="70" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <rect x="624" y="252" width="250" height="70" rx="8" fill="#fffbeb" stroke="#b48332" stroke-width="1.5"/>
         <text x="749" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">PROMPT-01~02 提示词拼装</text>
         <text x="749" y="301" text-anchor="middle" font-size="11.5" fill="#475569">PromptBuilder（Token 预算裁剪）</text>
 
         <!-- Row 3 inside Core (shifted slightly left/right to leave clean center vertical channels) -->
-        <rect x="44" y="344" width="250" height="60" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <rect x="44" y="344" width="250" height="60" rx="8" fill="#fffbeb" stroke="#b48332" stroke-width="1.5"/>
         <text x="169" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">ARCH-06 兜底与四级降级</text>
         <text x="169" y="389" text-anchor="middle" font-size="11.5" fill="#475569">FallbackManager（L0~L3 / 10 错误码）</text>
 
@@ -150,13 +150,13 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
         <text x="749" y="389" text-anchor="middle" font-size="11.5" fill="#475569">CitationLocator（跨Tab / 折叠 / L1~L3）</text>
 
         <!-- Bottom Layer: UI & Remote LLM -->
-        <rect x="44" y="454" width="400" height="64" rx="8" fill="#0f172a" stroke="#0f172a"/>
-        <text x="244" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">侧边栏抽屉 UI (AssistantWidget)</text>
-        <text x="244" y="503" text-anchor="middle" font-size="12" fill="#cbd5e1">.sai-* 样式隔离 / 安全 Markdown / [n] 跳转 / 调试检视</text>
+        <rect x="44" y="454" width="400" height="64" rx="8" fill="#0b3f38" stroke="#0f5249"/>
+        <text x="244" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">纸感森林青侧边栏 UI (AssistantWidget)</text>
+        <text x="244" y="503" text-anchor="middle" font-size="12" fill="#d1fae5">.sai-* 样式隔离 / 安全 Markdown / [n] 跳转 / 调试检视</text>
 
-        <rect x="490" y="454" width="384" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+        <rect x="490" y="454" width="384" height="64" rx="8" fill="#f6f4ee" stroke="#64748b" stroke-width="1.5"/>
         <text x="682" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">推理适配层 (PROMPT-04)</text>
-        <text x="682" y="503" text-anchor="middle" font-size="12" fill="#475569">local_grounded 本地引擎 / OpenAI 兼容接口（异常回退 L1）</text>
+        <text x="682" y="503" text-anchor="middle" font-size="12" fill="#475569">local_grounded 本地引擎 / 火山方舟兼容接口（回退 L1）</text>
 
         <!-- Clean non-overlapping connectors -->
         <line x1="169" y1="82" x2="169" y2="154" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -164,12 +164,12 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
         <line x1="294" y1="191" x2="332" y2="191" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
         <line x1="584" y1="191" x2="622" y2="191" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
         <line x1="749" y1="226" x2="749" y2="250" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-        <line x1="294" y1="287" x2="332" y2="287" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
-        <line x1="624" y1="287" x2="586" y2="287" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+        <line x1="294" y1="287" x2="332" y2="287" stroke="#0f5249" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+        <line x1="624" y1="287" x2="586" y2="287" stroke="#0f5249" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
         <!-- ARCH-04 to ARCH-06 -->
-        <path d="M 380 322 L 380 374 L 296 374" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M 380 322 L 380 374 L 296 374" fill="none" stroke="#b48332" stroke-width="1.5" marker-end="url(#arrow)"/>
         <!-- UI straight up center channel to ARCH-04 -->
-        <line x1="416" y1="454" x2="416" y2="324" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arrowBlue)"/>
+        <line x1="416" y1="454" x2="416" y2="324" stroke="#0f5249" stroke-width="1.7" marker-end="url(#arrowBlue)"/>
         <!-- UI to ARCH-05 through center gap -->
         <path d="M 436 454 L 436 432 L 700 432 L 700 406" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrow)"/>
         <!-- ARCH-04 down center channel to Inference Adapter -->
@@ -189,18 +189,18 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
           </marker>
           <marker id="arrDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5249"/>
           </marker>
         </defs>
 
         <!-- Participants -->
         <g font-size="12" font-weight="700" text-anchor="middle">
           <rect x="20" y="16" width="96" height="36" rx="6" fill="#0f172a"/><text x="68" y="39" fill="#fff">用户</text>
-          <rect x="140" y="16" width="120" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="200" y="39" fill="#1e3a8a">AssistantWidget</text>
-          <rect x="286" y="16" width="132" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="352" y="39" fill="#1e3a8a">ModelOrchestrator</text>
-          <rect x="444" y="16" width="112" height="36" rx="6" fill="#f8fafc" stroke="#64748b"/><text x="500" y="39" fill="#0f172a">PageExtractor</text>
-          <rect x="580" y="16" width="106" height="36" rx="6" fill="#f8fafc" stroke="#64748b"/><text x="633" y="39" fill="#0f172a">SessionManager</text>
-          <rect x="708" y="16" width="100" height="36" rx="6" fill="#f8fafc" stroke="#64748b"/><text x="758" y="39" fill="#0f172a">Retriever</text>
+          <rect x="140" y="16" width="120" height="36" rx="6" fill="#ecf6f4" stroke="#0f5249"/><text x="200" y="39" fill="#0b3f38">AssistantWidget</text>
+          <rect x="286" y="16" width="132" height="36" rx="6" fill="#ecf6f4" stroke="#0f5249"/><text x="352" y="39" fill="#0b3f38">ModelOrchestrator</text>
+          <rect x="444" y="16" width="112" height="36" rx="6" fill="#f6f4ee" stroke="#64748b"/><text x="500" y="39" fill="#0f172a">PageExtractor</text>
+          <rect x="580" y="16" width="106" height="36" rx="6" fill="#f6f4ee" stroke="#64748b"/><text x="633" y="39" fill="#0f172a">SessionManager</text>
+          <rect x="708" y="16" width="100" height="36" rx="6" fill="#f6f4ee" stroke="#64748b"/><text x="758" y="39" fill="#0f172a">Retriever</text>
           <rect x="826" y="16" width="80" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="866" y="39" fill="#166534">Locator</text>
         </g>
 
@@ -233,8 +233,8 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
           <text x="553" y="213" text-anchor="middle">5. retrieve(rewrittenQuery) → chunks + actions + evidenceStatus</text>
 
           <!-- Alt box -->
-          <rect x="274" y="238" width="510" height="106" rx="6" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2"/>
-          <text x="286" y="255" font-weight="700" fill="#1e3a8a">6. 证据评估分支与模型推理（含 L1 自动降级保护）</text>
+          <rect x="274" y="238" width="510" height="106" rx="6" fill="#ecf6f4" fill-opacity="0.55" stroke="#5ea89e" stroke-width="1.2"/>
+          <text x="286" y="255" font-weight="700" fill="#0b3f38">6. 证据评估分支与模型推理（含 L1 自动降级保护）</text>
           <text x="292" y="277" fill="#334155">• OUT_OF_SCOPE / AMBIGUOUS → 生成标准拒答推荐或可点击澄清芯片</text>
           <text x="292" y="299" fill="#334155">• SUFFICIENT / INSUFFICIENT → 拼装预算上下文并调用主推理适配器</text>
           <text x="292" y="321" fill="#b45309">• 远端超时/异常 → 触发 L1 降级至 LocalGroundedAdapter + 引用后验校验</text>
@@ -242,8 +242,8 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
           <line x1="352" y1="366" x2="629" y2="366" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
           <text x="490" y="359" text-anchor="middle">7. appendTurn(turnRecord) 写入滑窗记忆</text>
 
-          <line x1="352" y1="398" x2="204" y2="398" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrDashed)"/>
-          <text x="278" y="391" text-anchor="middle" fill="#1d4ed8">8. 返回 AssistantTurn（Markdown + [n] + 操作卡）</text>
+          <line x1="352" y1="398" x2="204" y2="398" stroke="#0f5249" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrDashed)"/>
+          <text x="278" y="391" text-anchor="middle" fill="#0f5249">8. 返回 AssistantTurn（Markdown + [n] + 操作卡）</text>
 
           <line x1="68" y1="432" x2="196" y2="432" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
           <text x="132" y="425" text-anchor="middle">9. 点击引用角标 [n]</text>
@@ -266,17 +266,17 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
         <!-- States -->
         <g font-size="12" font-weight="700" text-anchor="middle">
           <circle cx="48" cy="70" r="11" fill="#0f172a"/>
-          <rect x="92" y="46" width="100" height="48" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="142" y="75" fill="#0f172a">IDLE</text>
-          <rect x="242" y="46" width="120" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="302" y="75" fill="#1e3a8a">REWRITING</text>
-          <rect x="412" y="46" width="120" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="472" y="75" fill="#1e3a8a">RETRIEVING</text>
-          <rect x="582" y="46" width="180" height="48" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="672" y="75" fill="#1e3a8a">EVALUATING_EVIDENCE</text>
+          <rect x="92" y="46" width="100" height="48" rx="8" fill="#f6f4ee" stroke="#475569" stroke-width="1.6"/><text x="142" y="75" fill="#0f172a">IDLE</text>
+          <rect x="242" y="46" width="120" height="48" rx="8" fill="#ecf6f4" stroke="#0f5249" stroke-width="1.5"/><text x="302" y="75" fill="#0b3f38">REWRITING</text>
+          <rect x="412" y="46" width="120" height="48" rx="8" fill="#ecf6f4" stroke="#0f5249" stroke-width="1.5"/><text x="472" y="75" fill="#0b3f38">RETRIEVING</text>
+          <rect x="582" y="46" width="180" height="48" rx="8" fill="#ecf6f4" stroke="#0f5249" stroke-width="2"/><text x="672" y="75" fill="#0b3f38">EVALUATING_EVIDENCE</text>
 
           <!-- Branch states -->
           <rect x="176" y="176" width="156" height="48" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/><text x="254" y="205" fill="#334155">OUT_OF_SCOPE (L2)</text>
-          <rect x="388" y="176" width="144" height="48" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/><text x="460" y="205" fill="#92400e">CLARIFYING</text>
-          <rect x="606" y="176" width="144" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="678" y="205" fill="#1e3a8a">GENERATING</text>
+          <rect x="388" y="176" width="144" height="48" rx="8" fill="#fffbeb" stroke="#b48332" stroke-width="1.5"/><text x="460" y="205" fill="#92400e">CLARIFYING</text>
+          <rect x="606" y="176" width="144" height="48" rx="8" fill="#ecf6f4" stroke="#0f5249" stroke-width="1.5"/><text x="678" y="205" fill="#0b3f38">GENERATING</text>
 
-          <rect x="752" y="254" width="148" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="826" y="282" fill="#92400e">FALLBACK_LOCAL (L1)</text>
+          <rect x="752" y="254" width="148" height="46" rx="8" fill="#fef3c7" stroke="#b48332" stroke-width="1.5"/><text x="826" y="282" fill="#92400e">FALLBACK_LOCAL (L1)</text>
           <rect x="556" y="294" width="170" height="48" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><text x="641" y="323" fill="#166534">VERIFYING_CITATIONS</text>
           <rect x="260" y="294" width="140" height="48" rx="8" fill="#0f172a"/><text x="330" y="323" fill="#ffffff">COMPLETED</text>
         </g>
@@ -308,7 +308,7 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
           <line x1="641" y1="224" x2="641" y2="292" stroke="#334155" stroke-width="1.5" marker-end="url(#stArr)"/>
           <text x="630" y="264" text-anchor="end">model_ok</text>
 
-          <path d="M 750 202 L 826 202 L 826 252" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#stArr)"/>
+          <path d="M 750 202 L 826 202 L 826 252" fill="none" stroke="#b48332" stroke-width="1.5" marker-end="url(#stArr)"/>
           <text x="836" y="228" text-anchor="start" fill="#b45309">超时/异常</text>
 
           <path d="M 752 284 L 728 308" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#stArr)"/>
@@ -318,8 +318,8 @@ def build_diagram_html_pages() -> dict[str, tuple[str, str]]:
           <line x1="254" y1="224" x2="300" y2="292" stroke="#334155" stroke-width="1.4" marker-end="url(#stArr)"/>
           <line x1="460" y1="224" x2="365" y2="292" stroke="#334155" stroke-width="1.4" marker-end="url(#stArr)"/>
 
-          <path d="M 260 318 L 142 318 L 142 96" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#stArr)"/>
-          <text x="142" y="356" text-anchor="middle" fill="#1e3a8a">ready_next（落库并等待下一轮提问）</text>
+          <path d="M 260 318 L 142 318 L 142 96" fill="none" stroke="#0f5249" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#stArr)"/>
+          <text x="142" y="356" text-anchor="middle" fill="#0b3f38">ready_next（落库并等待下一轮提问）</text>
         </g>
       </svg>
     </div></body></html>"""
@@ -427,7 +427,7 @@ class DocxBuilder:
     def add_heading(self, text: str, level: int, page_break_before: bool = False):
         style_id = f"Heading{min(3, max(1, level))}"
         pb = "<w:pageBreakBefore/>" if page_break_before else ""
-        color = "1E3A8A" if level == 1 else ("0F172A" if level == 2 else "1D4ED8")
+        color = "0B3F38" if level == 1 else ("0F172A" if level == 2 else "0F5249")
         sz = 32 if level == 1 else (26 if level == 2 else 22)
         p_xml = (
             f"<w:p><w:pPr><w:pStyle w:val=\"{style_id}\"/>{pb}<w:keepNext/></w:pPr>"
@@ -454,7 +454,7 @@ class DocxBuilder:
             clean_ln = ln.lstrip("> ").strip()
             if not clean_ln:
                 continue
-            runs = self._render_inline_runs(clean_ln, base_color="1E3A8A", base_bold=False, base_sz=20)
+            runs = self._render_inline_runs(clean_ln, base_color="0B3F38", base_bold=False, base_sz=20)
             inner_ps.append(
                 f'<w:p><w:pPr><w:spacing w:before="40" w:after="40" w:line="290" w:lineRule="auto"/></w:pPr>{runs}</w:p>'
             )
@@ -464,14 +464,14 @@ class DocxBuilder:
             f'<w:tbl>'
             f'<w:tblPr><w:tblW w:w="{CONTENT_W_TWIPS}" w:type="dxa"/>'
             f'<w:tblBorders>'
-            f'<w:top w:val="single" w:sz="4" w:space="0" w:color="BFDBFE"/>'
-            f'<w:left w:val="single" w:sz="24" w:space="0" w:color="1D4ED8"/>'
-            f'<w:bottom w:val="single" w:sz="4" w:space="0" w:color="BFDBFE"/>'
-            f'<w:right w:val="single" w:sz="4" w:space="0" w:color="BFDBFE"/>'
+            f'<w:top w:val="single" w:sz="4" w:space="0" w:color="99D5CC"/>'
+            f'<w:left w:val="single" w:sz="24" w:space="0" w:color="0F5249"/>'
+            f'<w:bottom w:val="single" w:sz="4" w:space="0" w:color="99D5CC"/>'
+            f'<w:right w:val="single" w:sz="4" w:space="0" w:color="99D5CC"/>'
             f'</w:tblBorders></w:tblPr>'
             f'<w:tblGrid><w:gridCol w:w="{CONTENT_W_TWIPS}"/></w:tblGrid>'
             f'<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc>'
-            f'<w:tcPr><w:tcW w:w="{CONTENT_W_TWIPS}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="EFF6FF"/>'
+            f'<w:tcPr><w:tcW w:w="{CONTENT_W_TWIPS}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="ECF6F4"/>'
             f'<w:tcMar><w:top w:w="110" w:type="dxa"/><w:left w:w="180" w:type="dxa"/><w:bottom w:w="110" w:type="dxa"/><w:right w:w="150" w:type="dxa"/></w:tcMar>'
             f'</w:tcPr>{"".join(inner_ps)}</w:tc></w:tr></w:tbl>'
             f'<w:p><w:pPr><w:spacing w:before="0" w:after="80"/></w:pPr></w:p>'
@@ -483,7 +483,7 @@ class DocxBuilder:
             code_ps.append(
                 f'<w:p><w:pPr><w:spacing w:before="20" w:after="50"/></w:pPr>'
                 f'<w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:eastAsia="微软雅黑"/>'
-                f'<w:b/><w:color w:val="1D4ED8"/><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr>'
+                f'<w:b/><w:color w:val="0F5249"/><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr>'
                 f'{wt_xml(lang.upper())}</w:r></w:p>'
             )
         for ln in lines:
@@ -500,7 +500,7 @@ class DocxBuilder:
             f'<w:tblPr><w:tblW w:w="{CONTENT_W_TWIPS}" w:type="dxa"/>'
             f'<w:tblBorders>'
             f'<w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>'
-            f'<w:left w:val="single" w:sz="18" w:space="0" w:color="1D4ED8"/>'
+            f'<w:left w:val="single" w:sz="18" w:space="0" w:color="0F5249"/>'
             f'<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>'
             f'<w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>'
             f'</w:tblBorders></w:tblPr>'
@@ -537,10 +537,10 @@ class DocxBuilder:
         # Header row
         hdr_cells = []
         for idx, h_text in enumerate(headers):
-            runs = self._render_inline_runs(h_text, base_color="1E3A8A", base_bold=True, base_sz=19)
+            runs = self._render_inline_runs(h_text, base_color="0B3F38", base_bold=True, base_sz=19)
             hdr_cells.append(
                 f'<w:tc><w:tcPr><w:tcW w:w="{col_widths[idx]}" w:type="dxa"/>'
-                f'<w:shd w:val="clear" w:color="auto" w:fill="EFF6FF"/>'
+                f'<w:shd w:val="clear" w:color="auto" w:fill="ECF6F4"/>'
                 f'<w:tcMar><w:top w:w="95" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="95" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tcMar>'
                 f'</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20" w:line="260" w:lineRule="auto"/></w:pPr>{runs}</w:p></w:tc>'
             )
@@ -564,9 +564,9 @@ class DocxBuilder:
         self.body_elements.append(
             f'<w:tbl><w:tblPr><w:tblW w:w="{CONTENT_W_TWIPS}" w:type="dxa"/>'
             f'<w:tblBorders>'
-            f'<w:top w:val="single" w:sz="8" w:space="0" w:color="93C5FD"/>'
+            f'<w:top w:val="single" w:sz="8" w:space="0" w:color="5EA89E"/>'
             f'<w:left w:val="none"/><w:right w:val="none"/>'
-            f'<w:bottom w:val="single" w:sz="8" w:space="0" w:color="93C5FD"/>'
+            f'<w:bottom w:val="single" w:sz="8" w:space="0" w:color="5EA89E"/>'
             f'<w:insideH w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/>'
             f'<w:insideV w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/>'
             f'</w:tblBorders></w:tblPr><w:tblGrid>{grid_xml}</w:tblGrid>{"".join(all_rows_xml)}</w:tbl>'
@@ -613,36 +613,37 @@ class DocxBuilder:
         self.body_elements.append(
             f'<w:p><w:pPr><w:spacing w:before="1440" w:after="160"/></w:pPr>'
             f'<w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/>'
-            f'<w:b/><w:color w:val="1D4ED8"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>'
-            f'{wt_xml("PLATFORM-AGNOSTIC TECHNICAL SPECIFICATION · V1.0.0")}</w:r></w:p>'
+            f'<w:b/><w:color w:val="0F5249"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>'
+            f'{wt_xml("KUNLUN DIGITAL · LIVE-LINKED INTELLIGENT WORKSPACE · V2.0.0")}</w:r></w:p>'
         )
         self.body_elements.append(
             f'<w:p><w:pPr><w:spacing w:before="60" w:after="180"/></w:pPr>'
             f'<w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/>'
             f'<w:b/><w:color w:val="0F172A"/><w:sz w:val="52"/><w:szCs w:val="52"/></w:rPr>'
-            f'{wt_xml("空间 AI 助手（Space AI Assistant）\n通用功能设计文档")}</w:r></w:p>'
+            f'{wt_xml("数字化咨询中心 · 活水工作台\n空间 AI 助手通用功能设计文档")}</w:r></w:p>'
         )
         self.body_elements.append(
             f'<w:p><w:pPr><w:spacing w:before="40" w:after="480"/></w:pPr>'
             f'<w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/>'
             f'<w:color w:val="475569"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>'
-            f'{wt_xml("面向静态/半静态工作空间页面的通用内容检索、功能指引、引用回跳与安全架构规范（LLM 代码生成直接输入契约）")}</w:r></w:p>'
+            f'{wt_xml("昆仑数智数字化咨询中心「活水工作台 · Live-Linked Intelligent Workspace」多形态工作空间（主 SPA + /spaces/* 静态子空间）通用方案：内容检索、操作指引、引用回跳与「AI 起草，人署名；系统建议，人拍板」安全架构规范")}</w:r></w:p>'
         )
 
         self.add_table(
             ["文档属性", "规范信息"],
             [
-                ["文档版本", "v1.0.0（2026-12-08 正式交付版）"],
+                ["文档版本", "v2.0.0（2026-12-09 活水工作台重构版）"],
+                ["业务域映射", "昆仑数智数字化咨询中心 · 智能原生项目空间（25 项目 / 179 任务包 / 2,371 工单 / 105 服务目录 / 双仓 RAG）"],
                 ["规范条目覆盖", "全量 49 项 Spec ID（ARCH / FUNC / SCHEMA / API / STATE / PROMPT / FALLBACK / SEC / TELEMETRY / CONFIG / ACCEPT）"],
-                ["适用平台与接入方式", "平台无关静态工作空间（HTML / ESM 零侵入嵌入 + data-ai-* / JSON Manifest 渐进增强）"],
-                ["配套交付产物", "可运行静态示例与在线自动化验收台（零依赖 Node.js ESM + 浏览器端验收测试）"],
+                ["适用平台与接入方式", "活水工作台主 SPA 多路由与 /spaces/* 独立静态子空间（ESM 零侵入嵌入 + data-ai-* / JSON Manifest 渐进增强）"],
+                ["配套交付产物", "活水工作台可运行示例、16 项浏览器在线验收台与零依赖 Node.js ESM 测试套件"],
                 ["双向追溯验证", "文档 Spec ID ↔ 源码 @spec 标注 ↔ 单元测试/E2E 用例 100% 自动化闭环"],
             ],
         )
 
         self.add_blockquote([
-            "核心定位：本设计文档既可直接作为企业研发评审的通用架构方案，也可直接作为大模型（LLM）代码生成的完整输入规范。"
-            "文档第 10 章提供 49 项 Spec ID 与示例仓库源码、测试文件的逐条映射关系。"
+            "核心定位：本设计文档基于昆仑数智「活水工作台」真实业务域与人机协同治理原则（AI 起草，人署名；系统建议，人拍板）构建，"
+            "既可直接作为研发架构评审方案，也可作为大模型（LLM）代码生成的完整输入规范。文档第 10 章提供全量 49 项 Spec ID 双向追溯映射。"
         ])
 
         # Page break to TOC
@@ -652,7 +653,7 @@ class DocxBuilder:
         self.body_elements.append(
             f'<w:p><w:pPr><w:spacing w:before="80" w:after="180"/></w:pPr>'
             f'<w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/>'
-            f'<w:b/><w:color w:val="1E3A8A"/><w:sz w:val="34"/><w:szCs w:val="34"/></w:rPr>'
+            f'<w:b/><w:color w:val="0B3F38"/><w:sz w:val="34"/><w:szCs w:val="34"/></w:rPr>'
             f'{wt_xml("目  录")}</w:r></w:p>'
         )
 
@@ -840,18 +841,18 @@ class DocxBuilder:
   xmlns:dc="http://purl.org/dc/elements/1.1/"
   xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <dc:title>空间 AI 助手（Space AI Assistant）通用功能设计文档</dc:title>
-  <dc:subject>通用工作空间 AI 助手架构规范与 LLM 代码生成输入标准</dc:subject>
-  <dc:creator>Space AI Architecture Team</dc:creator>
-  <cp:revision>1</cp:revision>
+  <dc:title>数字化咨询中心 · 活水工作台空间 AI 助手通用功能设计文档</dc:title>
+  <dc:subject>活水工作台（Live-Linked Intelligent Workspace）空间 AI 助手架构规范与 LLM 代码生成输入标准</dc:subject>
+  <dc:creator>昆仑数智数字化咨询中心 · Space AI Architecture Team</dc:creator>
+  <cp:revision>2</cp:revision>
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-12-08T18:30:00Z</dcterms:created>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-08T18:30:00Z</dcterms:modified>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-09T03:30:00Z</dcterms:modified>
 </cp:coreProperties>"""
 
         app_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">
   <Application>Space AI Spec Docx Builder</Application>
-  <AppVersion>1.0.0</AppVersion>
+  <AppVersion>2.0.0</AppVersion>
 </Properties>"""
 
         doc_rels_entries = [
@@ -896,11 +897,11 @@ class DocxBuilder:
     <w:next w:val="Normal"/>
     <w:pPr>
       <w:keepNext/>
-      <w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="1D4ED8"/></w:pBdr>
+      <w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="0F5249"/></w:pBdr>
       <w:spacing w:before="240" w:after="160"/>
       <w:outlineLvl w:val="0"/>
     </w:pPr>
-    <w:rPr><w:b/><w:color w:val="1E3A8A"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr>
+    <w:rPr><w:b/><w:color w:val="0B3F38"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr>
   </w:style>
   <w:style w:type="paragraph" w:styleId="Heading2">
     <w:name w:val="heading 2"/>
@@ -922,7 +923,7 @@ class DocxBuilder:
       <w:spacing w:before="160" w:after="80"/>
       <w:outlineLvl w:val="2"/>
     </w:pPr>
-    <w:rPr><w:b/><w:color w:val="1D4ED8"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>
+    <w:rPr><w:b/><w:color w:val="0F5249"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>
   </w:style>
   <w:style w:type="paragraph" w:styleId="Caption">
     <w:name w:val="caption"/>
@@ -941,7 +942,7 @@ class DocxBuilder:
       <w:lvlText w:val="•"/>
       <w:lvlJc w:val="left"/>
       <w:pPr><w:ind w:left="420" w:hanging="240"/></w:pPr>
-      <w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/><w:color w:val="1D4ED8"/></w:rPr>
+      <w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/><w:color w:val="0F5249"/></w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="1">
       <w:start w:val="1"/>
@@ -958,7 +959,7 @@ class DocxBuilder:
       <w:lvlText w:val="%1."/>
       <w:lvlJc w:val="left"/>
       <w:pPr><w:ind w:left="420" w:hanging="240"/></w:pPr>
-      <w:rPr><w:b/><w:color w:val="1E3A8A"/></w:rPr>
+      <w:rPr><w:b/><w:color w:val="0B3F38"/></w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="1">
       <w:start w:val="1"/>
@@ -984,10 +985,10 @@ class DocxBuilder:
   <w:p>
     <w:pPr>
       <w:jc w:val="right"/>
-      <w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="E2E8F0"/></w:pBdr>
+      <w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="E5E0D5"/></w:pBdr>
     </w:pPr>
     <w:r><w:rPr><w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="微软雅黑"/><w:color w:val="64748B"/><w:sz w:val="17"/></w:rPr>
-      {wt_xml("空间 AI 助手（Space AI Assistant）通用功能设计文档 · v1.0.0")}
+      {wt_xml("数字化咨询中心 · 活水工作台空间 AI 助手通用功能设计文档 · v2.0.0")}
     </w:r>
   </w:p>
 </w:hdr>"""

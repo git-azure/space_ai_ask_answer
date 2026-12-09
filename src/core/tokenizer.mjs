@@ -5,13 +5,17 @@ export const BUILTIN_SYNONYM_GROUPS = [
   ['筛选', '过滤', '检索', 'filter', 'search', '查找'],
   ['提交', '申请', '创建', '新建', '发起', 'submit', 'create'],
   ['回滚', '撤销', '恢复', '退回', 'rollback', 'revert'],
-  ['故障', '异常', '事故', '告警', '失败', 'incident', 'sla'],
+  ['故障', '异常', '事故', '告警', '失败', '滞后', '超期', 'incident', 'sla'],
   ['窗口', '时段', '时间段', 'window', 'schedule'],
   ['配额', '限额', '上限', '限制', 'quota', 'limit'],
-  ['清单', '列表', '步骤', '流程', 'checklist', 'steps'],
-  ['审批', '审核', '批准', 'approval'],
+  ['清单', '列表', '台账', '明细', '步骤', '流程', '环节', '流转', 'checklist', 'steps', 'ledger', 'workflow'],
+  ['审批', '审核', '批准', '验收', 'approval'],
   ['禁用', '灰置', '点不了', '不能点', '无法点击', '不可用', 'disabled'],
-  ['附件', '文件', '制品', '存储', 'attachment', 'storage']
+  ['附件', '文件', '制品', '存储', '语料', '资料', '切片', 'attachment', 'storage', 'rag'],
+  ['督办', '催办', '提醒', 'supervise'],
+  ['口径', '指标', '统计', 'caliber'],
+  ['兑现', '达成', '完成', 'realized'],
+  ['奖金', '奖励', '激励', 'bonus']
 ];
 
 export const STOPWORDS = new Set([
@@ -29,10 +33,10 @@ export const INTENT_AUXILIARY_WORDS = new Set([
   '禁用', '按钮', '控件', '功能', '操作', '操作前', '执行前', '步骤', '流程', '方法', '方式', '条件',
   '要求', '规范', '说明', '内容', '信息', '详情', '情况', '原因', '规定', '时候',
   '时间', '目前', '现在', '目前还', '具体', '详细', '查看', '了解', '介绍', '一下',
-  '怎么用', '如何使用', '怎么操作', '有什么', '有哪些', '是什么', '是什么意思', '能用'
+  '数量', '满足', '怎么用', '如何使用', '怎么操作', '有什么', '有哪些', '是什么', '是什么意思', '能用'
 ]);
 
-const PARTICLE_SPLIT_REGEX = /(?:的|了|吗|呢|啊|吧|还是|以及|请问|怎么|如何|为什么|为啥|什么时候|何时|在哪|哪里|哪儿|多少|是否|能不能|能否|可以|点不了|不能点|无法点击|不可用|是什么|有哪些|有什么|哪些|哪个|什么|需要|需要满足|怎么用|如何使用|具体|详细|帮我|一下|刚才|刚刚|上面|这个|那个|它们|它|操作前|之前|之后|我们|我|现在|目前|当前|已经)/g;
+const PARTICLE_SPLIT_REGEX = /(?:的|了|吗|呢|啊|吧|还是|以及|请问|怎么|如何|为什么|为啥|什么时候|何时|在哪|哪里|哪儿|是多少|有多少|多少|几个|是否|能不能|能否|可以|点不了|不能点|无法点击|不可用|是什么|有哪些|有什么|哪些|哪个|什么|需要满足|需要|怎么用|如何使用|具体|详细|帮我|一下|刚才|刚刚|上面|这个|那个|它们|它|操作前|之前|之后|我们|我|现在|目前|当前|已经)/g;
 
 export function buildSynonymMap(customSynonyms = {}, glossary = {}) {
   const map = new Map();
@@ -159,6 +163,12 @@ function stripAuxiliaryEdges(segment) {
     if (s.length >= 3 && (s.startsWith('要') || s.startsWith('去') || s.startsWith('还'))) {
       s = s.slice(1).trim();
       changed = true;
+    }
+    for (const pfx of ['出现', '遇到', '发生']) {
+      if (s.length >= 4 && s.startsWith(pfx)) {
+        s = s.slice(pfx.length).trim();
+        changed = true;
+      }
     }
     for (const aux of INTENT_AUXILIARY_WORDS) {
       if (s === aux) return '';
